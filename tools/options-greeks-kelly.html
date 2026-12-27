@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Black-Scholes Options Greeks &amp; Fractional Kelly Calculator | Sawyer Digital Tools</title>
+<meta name="description" content="Free client-side Black-Scholes options pricing, Delta, Gamma, Vega, Theta, Rho, and Fractional Kelly position-sizing calculator with zero tracking or sign-up.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Black-Scholes Options Greeks & Fractional Kelly Calculator","description":"Browser-based Black-Scholes-Merton call/put pricing, Greeks, and Fractional Kelly stake sizing calculator.","applicationCategory":"FinanceApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&family=Inter:wght@400;500;600&display=swap');
+  :root{--paper:#F8F6F1;--surface:#FFFFFF;--ink:#191816;--muted:#5A5853;--rule:#E4DFD4;--accent:#1F3A56;--ok:#245B3B;--bad:#A61B1B;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',-apple-system,sans-serif;line-height:1.6;padding:28px 20px 64px}
+  .wrap{max-width:940px;margin:0 auto}
+  a{color:var(--accent);text-decoration:none;font-weight:500}
+  a:hover{text-decoration:underline}
+  h1,h2{font-family:'Newsreader',Georgia,serif;font-weight:500;margin:0 0 10px}
+  h1{font-size:34px;line-height:1.15}
+  .card{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:24px;margin-bottom:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}
+  label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted);font-weight:500}
+  input,select{padding:9px 11px;border-radius:4px;border:1px solid var(--rule);background:#FAF8F3;color:var(--ink);font-size:15px;font-family:inherit}
+  .out{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:18px}
+  .m{background:#FAF8F3;border:1px solid var(--rule);border-radius:4px;padding:12px 14px;font-size:12px;color:var(--muted)}
+  .m strong{display:block;font-family:'Newsreader',Georgia,serif;font-size:22px;color:var(--ink);margin-top:3px}
+  .cta{background:#1F3A56;color:#FFFFFF;border-radius:4px;padding:24px 26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+  .cta h2{color:#FFFFFF;margin:0 0 4px;font-size:22px}
+  .cta p{margin:0;color:#D8E4F0;font-size:13.8px;max-width:560px}
+  .cta-btn{background:#FFFFFF;color:#1F3A56;padding:11px 20px;border-radius:4px;font-weight:600;font-size:13.5px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p><a href="../">&larr; Back to Sawyer Digital Tools</a> &nbsp;·&nbsp; <a href="./saas-unit-econ-spread.html">AI SaaS &amp; Crypto Spread Calculator</a> &nbsp;·&nbsp; <a href="../va-bah/">10-Base VA Loan &amp; BAH Hub</a></p>
+  <h1>Black-Scholes Options Greeks &amp; Kelly Sizing</h1>
+  <p style="color:var(--muted);margin:0 0 20px;">Exact analytical European Black-Scholes-Merton pricing, first-order Greeks, and Fractional Kelly stake sizing computed 100% locally in your browser.</p>
+
+  <div class="card">
+    <h2>1. Black-Scholes-Merton Pricer &amp; Greeks</h2>
+    <div class="grid">
+      <label>Option Type<select id="optType"><option value="call">Call</option><option value="put">Put</option></select></label>
+      <label>Spot Price S ($)<input id="spot" type="number" step="0.5" value="100"></label>
+      <label>Strike Price K ($)<input id="strike" type="number" step="0.5" value="105"></label>
+      <label>Days to Expiry<input id="dte" type="number" step="1" value="45"></label>
+      <label>Implied Vol IV (%)<input id="iv" type="number" step="0.5" value="35"></label>
+      <label>Risk-Free Rate (%)<input id="rf" type="number" step="0.1" value="4.25"></label>
+    </div>
+    <div id="bsmOut" class="out"></div>
+  </div>
+
+  <div class="card">
+    <h2>2. Fractional Kelly Position Sizing</h2>
+    <div class="grid">
+      <label>Account Equity ($)<input id="eq" type="number" step="100" value="10000"></label>
+      <label>Win Probability (%)<input id="winP" type="number" step="1" value="56"></label>
+      <label>Avg Win / Avg Loss (R)<input id="payoff" type="number" step="0.1" value="1.4"></label>
+      <label>Kelly Fraction<select id="kFrac"><option value="0.25">Quarter Kelly (0.25x)</option><option value="0.5" selected>Half Kelly (0.50x)</option><option value="1">Full Kelly (1.00x)</option></select></label>
+    </div>
+    <div id="kellyOut" class="out"></div>
+  </div>
+
+  <div class="cta">
+    <div>
+      <h2>Want Institutional Valuation &amp; Risk Workbooks?</h2>
+      <p>Download the unlocked 3-Statement DCF &amp; WACC Valuation Model (Excel) with live WACC, terminal value, and 2D sensitivity grids — instant delivery via Polar.sh.</p>
+    </div>
+    <a class="cta-btn" href="https://buy.polar.sh/polar_cl_OIbfHGJrvUYLajMQqbH3KhiqF8CZtjypOl3Pw3gkBnI" target="_blank" rel="noopener">Get DCF Model ($39)</a>
+  </div>
+</div>
+<script>
+function normPdf(x){ return Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI); }
+function normCdf(x){
+  var a1=0.254829592,a2=-0.284496736,a3=1.421413741,a4=-1.453152027,a5=1.061405429,p=0.3275911;
+  var sign = x < 0 ? -1 : 1;
+  var z = Math.abs(x) / Math.sqrt(2);
+  var t = 1 / (1 + p * z);
+  var y = 1 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-z * z);
+  return 0.5 * (1 + sign * y);
+}
+function calcAll(){
+  var type = document.getElementById('optType').value;
+  var S = Math.max(0.01, +document.getElementById('spot').value || 100);
+  var K = Math.max(0.01, +document.getElementById('strike').value || 100);
+  var T = Math.max(1 / 365, (+document.getElementById('dte').value || 30) / 365);
+  var sigma = Math.max(0.001, (+document.getElementById('iv').value || 25) / 100);
+  var r = (+document.getElementById('rf').value || 0) / 100;
+  var sqrtT = Math.sqrt(T);
+  var d1 = (Math.log(S / K) + (r + 0.5 * sigma * sigma) * T) / (sigma * sqrtT);
+  var d2 = d1 - sigma * sqrtT;
+  var disc = Math.exp(-r * T);
+  var price, delta, theta, rho;
+  if (type === 'call') {
+    price = S * normCdf(d1) - K * disc * normCdf(d2);
+    delta = normCdf(d1);
+    theta = (-(S * normPdf(d1) * sigma) / (2 * sqrtT) - r * K * disc * normCdf(d2)) / 365;
+    rho = (K * T * disc * normCdf(d2)) / 100;
+  } else {
+    price = K * disc * normCdf(-d2) - S * normCdf(-d1);
+    delta = normCdf(d1) - 1;
+    theta = (-(S * normPdf(d1) * sigma) / (2 * sqrtT) + r * K * disc * normCdf(-d2)) / 365;
+    rho = (-K * T * disc * normCdf(-d2)) / 100;
+  }
+  var gamma = normPdf(d1) / (S * sigma * sqrtT);
+  var vega = (S * normPdf(d1) * sqrtT) / 100;
+  document.getElementById('bsmOut').innerHTML =
+    '<div class="m">Fair Value<strong>$' + price.toFixed(2) + '</strong></div>' +
+    '<div class="m">Delta<strong>' + delta.toFixed(4) + '</strong></div>' +
+    '<div class="m">Gamma<strong>' + gamma.toFixed(5) + '</strong></div>' +
+    '<div class="m">Vega (per 1% IV)<strong>$' + vega.toFixed(3) + '</strong></div>' +
+    '<div class="m">Theta (per day)<strong>$' + theta.toFixed(3) + '</strong></div>' +
+    '<div class="m">Rho (per 1% r)<strong>$' + rho.toFixed(3) + '</strong></div>';
+
+  var eq = Math.max(0, +document.getElementById('eq').value || 0);
+  var p = Math.min(0.99, Math.max(0.01, (+document.getElementById('winP').value || 50) / 100));
+  var b = Math.max(0.05, +document.getElementById('payoff').value || 1);
+  var frac = +document.getElementById('kFrac').value || 0.5;
+  var fullK = Math.max(0, p - (1 - p) / b);
+  var adjK = fullK * frac;
+  var evR = p * b - (1 - p);
+  document.getElementById('kellyOut').innerHTML =
+    '<div class="m">Expectancy (per 1R)<strong>' + (evR >= 0 ? '+' : '') + evR.toFixed(3) + ' R</strong></div>' +
+    '<div class="m">Full Kelly %<strong>' + (fullK * 100).toFixed(1) + '%</strong></div>' +
+    '<div class="m">Selected Kelly %<strong>' + (adjK * 100).toFixed(1) + '%</strong></div>' +
+    '<div class="m">Suggested Risk Capital<strong>$' + (eq * adjK).toFixed(0) + '</strong></div>';
+}
+document.querySelectorAll('input,select').forEach(function(el){ el.addEventListener('input', calcAll); el.addEventListener('change', calcAll); });
+calcAll();
+</script>
+</body>
+</html>

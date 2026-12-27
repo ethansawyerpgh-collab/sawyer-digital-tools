@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI SaaS Unit Economics &amp; Crypto Fee-Spread Calculator | Sawyer Digital Tools</title>
+<meta name="description" content="Free interactive AI SaaS LTV/CAC, token-COGS gross margin, payback months, and crypto maker/taker fee-adjusted spread breakeven calculator.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI SaaS Unit Economics & Crypto Fee-Spread Calculator","description":"Interactive LTV/CAC, gross margin payback, and round-trip crypto fee-adjusted spread breakeven calculator.","applicationCategory":"BusinessApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&family=Inter:wght@400;500;600&display=swap');
+  :root{--paper:#F8F6F1;--surface:#FFFFFF;--ink:#191816;--muted:#5A5853;--rule:#E4DFD4;--accent:#1F3A56;--ok:#245B3B;--bad:#A61B1B;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',-apple-system,sans-serif;line-height:1.6;padding:28px 20px 64px}
+  .wrap{max-width:940px;margin:0 auto}
+  a{color:var(--accent);text-decoration:none;font-weight:500}
+  a:hover{text-decoration:underline}
+  h1,h2{font-family:'Newsreader',Georgia,serif;font-weight:500;margin:0 0 10px}
+  h1{font-size:34px;line-height:1.15}
+  .card{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:24px;margin-bottom:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}
+  label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted);font-weight:500}
+  input{padding:9px 11px;border-radius:4px;border:1px solid var(--rule);background:#FAF8F3;color:var(--ink);font-size:15px;font-family:inherit}
+  .out{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin-top:18px}
+  .m{background:#FAF8F3;border:1px solid var(--rule);border-radius:4px;padding:12px 14px;font-size:12px;color:var(--muted)}
+  .m strong{display:block;font-family:'Newsreader',Georgia,serif;font-size:22px;color:var(--ink);margin-top:3px}
+  .cta{background:#1F3A56;color:#FFFFFF;border-radius:4px;padding:24px 26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+  .cta h2{color:#FFFFFF;margin:0 0 4px;font-size:22px}
+  .cta p{margin:0;color:#D8E4F0;font-size:13.8px;max-width:560px}
+  .cta-btn{background:#FFFFFF;color:#1F3A56;padding:11px 20px;border-radius:4px;font-weight:600;font-size:13.5px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p><a href="../">&larr; Back to Sawyer Digital Tools</a> &nbsp;·&nbsp; <a href="./options-greeks-kelly.html">Options Greeks &amp; Kelly Calculator</a> &nbsp;·&nbsp; <a href="../va-bah/">10-Base VA Loan &amp; BAH Hub</a></p>
+  <h1>AI SaaS Unit Economics &amp; Crypto Spread Breakeven</h1>
+  <p style="color:var(--muted);margin:0 0 20px;">Check true AI SaaS gross margin after LLM token COGS, CAC payback months, and round-trip exchange fee + spread breakeven moves locally in your browser.</p>
+
+  <div class="card">
+    <h2>1. AI SaaS Unit Economics &amp; Token-Margin Scorer</h2>
+    <div class="grid">
+      <label>Monthly Price / User ($)<input id="mrr" type="number" step="1" value="29"></label>
+      <label>LLM / Infra COGS / User ($)<input id="cogs" type="number" step="0.5" value="4.5"></label>
+      <label>Customer Acquisition Cost ($)<input id="cac" type="number" step="5" value="110"></label>
+      <label>Monthly Churn (%)<input id="churn" type="number" step="0.5" value="4"></label>
+    </div>
+    <div id="saasOut" class="out"></div>
+  </div>
+
+  <div class="card">
+    <h2>2. Crypto Fee-Adjusted Spread Breakeven</h2>
+    <div class="grid">
+      <label>Best Bid ($)<input id="bid" type="number" step="0.5" value="1850"></label>
+      <label>Best Ask ($)<input id="ask" type="number" step="0.5" value="1851.5"></label>
+      <label>One-Way Taker Fee (bps)<input id="feeBps" type="number" step="1" value="60"></label>
+      <label>Trade Notional ($)<input id="notional" type="number" step="50" value="1000"></label>
+    </div>
+    <div id="spreadOut" class="out"></div>
+  </div>
+
+  <div class="cta">
+    <div>
+      <h2>Need Both Endpoints as a Live Cloudflare Worker API?</h2>
+      <p>Grab the zero-dependency Crypto Fee &amp; Spread + SaaS Unit Econ Cloudflare Worker Starter Kit (OpenAPI 3.1 + optional X-API-Key metering + smoke test) for $19.</p>
+    </div>
+    <a class="cta-btn" href="https://buy.polar.sh/polar_cl_YAH2TC2VSB8LeIfgsjN2euDemYfhCqgVAIlio0OOqep" target="_blank" rel="noopener">Get Worker Starter Kit ($19)</a>
+  </div>
+</div>
+<script>
+function calc(){
+  var mrr = Math.max(0.01, +document.getElementById('mrr').value || 29);
+  var cogs = Math.max(0, +document.getElementById('cogs').value || 0);
+  var cac = Math.max(0, +document.getElementById('cac').value || 0);
+  var churn = Math.max(0.001, (+document.getElementById('churn').value || 4) / 100);
+  var gmUsd = mrr - cogs;
+  var gmPct = (gmUsd / mrr) * 100;
+  var ltv = gmUsd > 0 ? gmUsd / churn : 0;
+  var ratio = cac > 0 ? ltv / cac : 99;
+  var payback = gmUsd > 0 ? cac / gmUsd : 999;
+  var verdict = ratio >= 3 && payback <= 12 ? 'Healthy' : (ratio >= 1.8 ? 'Tight' : 'At Risk');
+  document.getElementById('saasOut').innerHTML =
+    '<div class="m">Gross Margin<strong>' + gmPct.toFixed(1) + '%</strong></div>' +
+    '<div class="m">Gross-Margin LTV<strong>$' + ltv.toFixed(0) + '</strong></div>' +
+    '<div class="m">LTV : CAC<strong>' + ratio.toFixed(2) + 'x</strong></div>' +
+    '<div class="m">CAC Payback<strong>' + payback.toFixed(1) + ' mo</strong></div>' +
+    '<div class="m">Unit-Econ Health<strong>' + verdict + '</strong></div>';
+
+  var bid = Math.max(0.0001, +document.getElementById('bid').value || 100);
+  var ask = Math.max(bid, +document.getElementById('ask').value || bid);
+  var mid = (bid + ask) / 2;
+  var spreadBps = ((ask - bid) / mid) * 10000;
+  var feeBps = Math.max(0, +document.getElementById('feeBps').value || 0);
+  var totalBps = spreadBps + 2 * feeBps;
+  var notional = Math.max(0, +document.getElementById('notional').value || 0);
+  var dragUsd = notional * (totalBps / 10000);
+  document.getElementById('spreadOut').innerHTML =
+    '<div class="m">Quoted Spread<strong>' + spreadBps.toFixed(2) + ' bps</strong></div>' +
+    '<div class="m">Round-Trip Fees<strong>' + (2 * feeBps).toFixed(1) + ' bps</strong></div>' +
+    '<div class="m">Breakeven Move<strong>+' + (totalBps / 100).toFixed(3) + '%</strong></div>' +
+    '<div class="m">Round-Trip Drag<strong>$' + dragUsd.toFixed(2) + '</strong></div>';
+}
+document.querySelectorAll('input').forEach(function(el){ el.addEventListener('input', calc); });
+calc();
+</script>
+</body>
+</html>

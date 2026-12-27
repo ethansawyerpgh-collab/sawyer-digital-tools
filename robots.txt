@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ethansawyerpgh-collab.github.io/sawyer-digital-tools/sitemap.xml

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://va-bah-duty-station-network.pages.dev/sitemap.xml

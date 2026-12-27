@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sawyer Digital Tools | Excel Valuation Models, 3D STL Packs &amp; Developer Kits</title>
+  <meta name="description" content="Practical Excel valuation and VA loan underwriting workbooks, support-free 3D-printable desk organization STL bundles, and self-hostable Cloudflare Worker API starter kits built by Ethan Sawyer." />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap');
+    :root {
+      --paper: #F8F6F1;
+      --surface: #FFFFFF;
+      --ink: #191816;
+      --muted: #5A5853;
+      --rule: #E4DFD4;
+      --accent: #1F3A56;
+      --accent-soft: #EEF3F8;
+      --warm: #FAF8F3;
+      --ok: #245B3B;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.62; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+    header { border-bottom: 1px solid var(--rule); background: var(--surface); }
+    .nav-bar { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; gap: 16px; flex-wrap: wrap; }
+    .brand { font-family: 'Newsreader', Georgia, serif; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; }
+    .brand small { display: block; font-family: 'Inter', sans-serif; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-top: 1px; }
+    nav { display: flex; gap: 20px; align-items: center; font-size: 13.5px; }
+    nav a { text-decoration: none; color: var(--muted); font-weight: 500; }
+    nav a:hover { color: var(--ink); }
+    .btn { display: inline-block; background: var(--accent); color: #FFFFFF; padding: 10px 18px; border-radius: 4px; text-decoration: none; font-size: 13.5px; font-weight: 600; border: 1px solid var(--accent); cursor: pointer; transition: opacity .15s; }
+    .btn:hover { opacity: 0.88; }
+    .btn.outline { background: transparent; color: var(--ink); border-color: var(--ink); }
+    .hero { padding: 66px 0 54px; border-bottom: 1px solid var(--rule); }
+    .eyebrow { font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+    h1 { font-family: 'Newsreader', Georgia, serif; font-size: clamp(36px, 5vw, 54px); font-weight: 500; line-height: 1.08; margin: 0 0 18px; max-width: 780px; letter-spacing: -0.015em; }
+    .hero p { font-size: 16.5px; color: var(--muted); max-width: 640px; margin: 0 0 28px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 28px; font-size: 13px; color: var(--muted); }
+    .trust-row strong { color: var(--ink); font-weight: 600; }
+    section { padding: 56px 0; border-bottom: 1px solid var(--rule); }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    h2 { font-family: 'Newsreader', Georgia, serif; font-size: 32px; font-weight: 500; margin: 0; letter-spacing: -0.01em; }
+    .sub { color: var(--muted); font-size: 14.5px; margin: 4px 0 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; }
+    .product { background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; }
+    .p-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+    .tag { font-size: 10.5px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+    .price { font-family: 'Newsreader', Georgia, serif; font-size: 26px; font-weight: 600; color: var(--ink); }
+    .product h3 { font-family: 'Newsreader', Georgia, serif; font-size: 23px; font-weight: 500; margin: 0 0 10px; line-height: 1.22; }
+    .product p { font-size: 14px; color: var(--muted); margin: 0 0 14px; }
+    .spec-list { margin: 0 0 22px; padding-left: 18px; font-size: 13.5px; color: #302F2B; }
+    .spec-list li { margin-bottom: 5px; }
+    .calc-box { background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 28px; }
+    .calc-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+    .c-tab { background: transparent; border: 1px solid var(--rule); padding: 8px 15px; border-radius: 4px; font-size: 13px; font-weight: 500; color: var(--muted); cursor: pointer; font-family: inherit; }
+    .c-tab.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start; }
+    @media (max-width: 760px) { .calc-grid { grid-template-columns: 1fr; } nav a:not(.btn) { display: none; } }
+    .field { margin-bottom: 13px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .field input { width: 100%; padding: 9px 11px; border: 1px solid var(--rule); border-radius: 4px; font-size: 14px; font-family: inherit; background: var(--warm); color: var(--ink); }
+    .out-card { background: var(--warm); border: 1px solid var(--rule); border-radius: 4px; padding: 22px; }
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .kpi { background: var(--surface); border: 1px solid var(--rule); padding: 12px 14px; border-radius: 3px; }
+    .kpi .k-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); }
+    .kpi .k-val { font-family: 'Newsreader', Georgia, serif; font-size: 24px; font-weight: 600; color: var(--ink); margin-top: 2px; }
+    .kpi .k-val.pos { color: var(--ok); }
+    .policy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .policy-card { background: var(--surface); border: 1px solid var(--rule); padding: 22px; border-radius: 4px; }
+    .policy-card h3 { font-family: 'Newsreader', Georgia, serif; font-size: 19px; margin: 0 0 8px; }
+    .policy-card p { font-size: 13.5px; color: var(--muted); margin: 0; }
+    footer { padding: 34px 0 48px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav-bar">
+      <a class="brand" href="#top">Sawyer Digital Tools<small>Independent Engineering &amp; Finance Utilities</small></a>
+      <nav>
+        <a href="#products">Products</a>
+        <a href="#calculators">Free Calculators</a>
+        <a href="./tools/options-greeks-kelly.html">Greeks &amp; Kelly</a>
+        <a href="./tools/saas-unit-econ-spread.html">SaaS &amp; Spread</a>
+        <a href="./tools/website-audit-roi.html">HTML Auditor</a>
+        <a href="./va-bah/">VA/BAH Hub</a>
+        <a class="btn" href="#products">Browse Downloads</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap">
+      <div class="hero">
+        <div class="eyebrow">Built by Ethan Sawyer · Pittsburgh, PA</div>
+        <h1>Practical Excel Models, Print-Ready 3D STLs &amp; Developer Starter Kits.</h1>
+        <p>Every download is unlocked, formula-verified, and delivered immediately after checkout through Polar.sh — zero subscriptions required for templates or 3D files.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#products">View All 4 Products</a>
+          <a class="btn outline" href="#calculators">Try Free VA Loan &amp; GPU Calculators</a>
+        </div>
+        <div class="trust-row">
+          <span><strong>Instant Delivery:</strong> Direct download via Polar.sh</span>
+          <span><strong>Unlocked Files:</strong> Zero locked sheets or hardcoded outputs</span>
+          <span><strong>Direct Support:</strong> ethansawyer.pgh@gmail.com</span>
+        </div>
+      </div>
+
+      <section id="products">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow" style="margin-bottom:4px;">Instant Digital Downloads</div>
+            <h2>Digital Products</h2>
+            <p class="sub">Secure checkout &amp; global tax handling powered by Polar.sh (Stripe).</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <article class="product">
+            <div>
+              <div class="p-top"><span class="tag">Excel Financial Model</span><span class="price">$39</span></div>
+              <h3>3-Statement DCF &amp; WACC Valuation Model (.xlsx)</h3>
+              <p>Unlocked valuation workbook built for Microsoft Excel and Google Sheets with transparent inputs and zero black-box macros.</p>
+              <ul class="spec-list">
+                <li>21 live dynamic Excel formulas (zero hardcoded outputs)</li>
+                <li>Color-coded editable assumptions &amp; calculated valuation KPIs</li>
+                <li>WACC, terminal value, enterprise value &amp; sensitivity drivers</li>
+              </ul>
+            </div>
+            <a class="btn" href="https://buy.polar.sh/polar_cl_OIbfHGJrvUYLajMQqbH3KhiqF8CZtjypOl3Pw3gkBnI" target="_blank" rel="noopener">Buy Instant Download ($39)</a>
+          </article>
+
+          <article class="product">
+            <div>
+              <div class="p-top"><span class="tag">Real Estate Underwriting</span><span class="price">$29</span></div>
+              <h3>VA Loan &amp; Military Rental Cash-Flow Underwriter (.xlsx)</h3>
+              <p>Built specifically for 0%-down VA loan buyers and military house-hackers comparing monthly BAH against real PITI, reserves, and DSCR.</p>
+              <ul class="spec-list">
+                <li>52 live dynamic Excel formulas across debt, reserves &amp; cash flow</li>
+                <li>Editable VA funding fee, vacancy, CapEx &amp; property-management sliders</li>
+                <li>Works natively in Excel and Google Sheets</li>
+              </ul>
+            </div>
+            <a class="btn" href="https://buy.polar.sh/polar_cl_JxtCpGmdJ7pVYrN791e3B0HFoKVKNogA45CpK0lU08J" target="_blank" rel="noopener">Buy Instant Download ($29)</a>
+          </article>
+
+          <article class="product">
+            <div>
+              <div class="p-top"><span class="tag">3D Printing · 3 STL Models</span><span class="price">$12</span></div>
+              <h3>3D-Printable Modular Desk Organization STL Bundle</h3>
+              <p>Three clean, support-free FDM desk accessories packaged with high-resolution preview renders for rapid printing on Bambu, Prusa, or Ender printers.</p>
+              <ul class="spec-list">
+                <li>Under-Desk Tactical Cable &amp; USB-C Dock (.stl)</li>
+                <li>MagSafe-Ready Acoustic Desk Phone Stand (.stl)</li>
+                <li>Modular Gridfinity EDC Desk Organizer Bin (.stl)</li>
+              </ul>
+            </div>
+            <a class="btn" href="https://buy.polar.sh/polar_cl_SQBozIhYgOaXl0ZlX7KMuRtuAKGtW6MlDrjfG3WlmPG" target="_blank" rel="noopener">Buy STL Bundle ($12)</a>
+          </article>
+
+          <article class="product">
+            <div>
+              <div class="p-top"><span class="tag">Developer Starter Kit</span><span class="price">$19</span></div>
+              <h3>Crypto Fee &amp; Spread Micro-API Starter Kit (Cloudflare Worker)</h3>
+              <p>Self-hostable edge Worker micro-API for real-time fee-adjusted crypto spread and SaaS unit-economics calculations with one-command Wrangler deploy.</p>
+              <ul class="spec-list">
+                <li>Complete <code>worker.js</code> + <code>openapi.json</code> + <code>wrangler.toml</code></li>
+                <li>Automated <code>smoke-test.mjs</code> verification script included</li>
+                <li>Runs on Cloudflare Workers free tier (zero server cost)</li>
+              </ul>
+            </div>
+            <a class="btn" href="https://buy.polar.sh/polar_cl_YAH2TC2VSB8LeIfgsjN2euDemYfhCqgVAIlio0OOqep" target="_blank" rel="noopener">Buy Starter Kit ($19)</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="calculators">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow" style="margin-bottom:4px;">Free Interactive Tools</div>
+            <h2>Test the Math Before You Buy</h2>
+            <p class="sub">Runs 100% locally in your browser — zero sign-up required.</p>
+          </div>
+        </div>
+        <div class="calc-box">
+          <div class="calc-tabs">
+            <button class="c-tab active" data-calc="va">VA Loan 0%-Down Rental Calculator</button>
+            <button class="c-tab" data-calc="gpu">Local AI GPU vs. Cloud Payback Calculator</button>
+          </div>
+
+          <div id="calc-va" class="calc-grid">
+            <div>
+              <div class="field"><label for="vaPrice">Purchase Price ($)</label><input id="vaPrice" type="number" value="325000" step="5000" /></div>
+              <div class="field"><label for="vaRate">VA Loan Interest Rate (%)</label><input id="vaRate" type="number" value="6.125" step="0.125" /></div>
+              <div class="field"><label for="vaRent">Total Monthly Rent / BAH ($)</label><input id="vaRent" type="number" value="2850" step="50" /></div>
+              <div class="field"><label for="vaTaxIns">Monthly Taxes + Insurance ($)</label><input id="vaTaxIns" type="number" value="440" step="20" /></div>
+              <div class="field"><label for="vaReserve">Maintenance + Vacancy Reserve (%)</label><input id="vaReserve" type="number" value="12" step="1" /></div>
+            </div>
+            <div class="out-card">
+              <div class="kpi-grid">
+                <div class="kpi"><div class="k-lbl">Monthly P&amp;I (2.15% Fee)</div><div class="k-val" id="outVaPi">$0</div></div>
+                <div class="kpi"><div class="k-lbl">Total Monthly Cost</div><div class="k-val" id="outVaTotal">$0</div></div>
+                <div class="kpi"><div class="k-lbl">Est. Net Cash Flow</div><div class="k-val pos" id="outVaCf">$0</div></div>
+                <div class="kpi"><div class="k-lbl">DSCR Ratio</div><div class="k-val" id="outVaDscr">0.00x</div></div>
+              </div>
+              <p style="font-size:13.5px;color:var(--muted);margin:0 0 14px;">Need multi-unit comparison, 30-year amortization, PCS exit scenarios, and tax-depreciation tabs?</p>
+              <a class="btn" href="https://buy.polar.sh/polar_cl_JxtCpGmdJ7pVYrN791e3B0HFoKVKNogA45CpK0lU08J" target="_blank" rel="noopener">Get Full 52-Formula Excel Underwriter ($29)</a>
+            </div>
+          </div>
+
+          <div id="calc-gpu" class="calc-grid" style="display:none;">
+            <div>
+              <div class="field"><label for="gpuCost">Local GPU Upgrade Cost ($, e.g. Used RTX 3090)</label><input id="gpuCost" type="number" value="750" step="50" /></div>
+              <div class="field"><label for="gpuHours">Active Inference / Training Hours per Month</label><input id="gpuHours" type="number" value="140" step="10" /></div>
+              <div class="field"><label for="cloudRate">Equivalent Cloud GPU Rate ($/hr)</label><input id="cloudRate" type="number" value="1.15" step="0.05" /></div>
+              <div class="field"><label for="elecRate">Local Electricity Cost ($/kWh)</label><input id="elecRate" type="number" value="0.16" step="0.01" /></div>
+            </div>
+            <div class="out-card">
+              <div class="kpi-grid">
+                <div class="kpi"><div class="k-lbl">Cloud Monthly Spend</div><div class="k-val" id="outCloudMo">$0</div></div>
+                <div class="kpi"><div class="k-lbl">Local Power / Mo (350W)</div><div class="k-val" id="outLocalPower">$0</div></div>
+                <div class="kpi"><div class="k-lbl">Net Monthly Savings</div><div class="k-val pos" id="outGpuSave">$0</div></div>
+                <div class="kpi"><div class="k-lbl">Hardware Payback</div><div class="k-val" id="outPayback">0 mo</div></div>
+              </div>
+              <p style="font-size:13.5px;color:var(--muted);margin:0 0 14px;">Evaluating hardware capex or SaaS unit economics for a larger project?</p>
+              <a class="btn" href="https://buy.polar.sh/polar_cl_OIbfHGJrvUYLajMQqbH3KhiqF8CZtjypOl3Pw3gkBnI" target="_blank" rel="noopener">Get 3-Statement DCF Valuation Model ($39)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="policies">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow" style="margin-bottom:4px;">Transparent Storefront Policies</div>
+            <h2>Delivery, Licensing &amp; Support</h2>
+          </div>
+        </div>
+        <div class="policy-grid">
+          <div class="policy-card">
+            <h3>Instant Digital Fulfillment</h3>
+            <p>All workbooks (.xlsx), 3D bundles (.zip/.stl), and developer kits (.zip) unlock immediately via Polar.sh upon checkout confirmation.</p>
+          </div>
+          <div class="policy-card">
+            <h3>14-Day File Integrity Guarantee</h3>
+            <p>If any formula breaks, a file fails to open cleanly, or an STL fails slicing, email <a href="mailto:ethansawyer.pgh@gmail.com">ethansawyer.pgh@gmail.com</a> within 14 days for a prompt fix or full refund.</p>
+          </div>
+          <div class="policy-card">
+            <h3>Direct Author Support</h3>
+            <p>Questions, custom website speed/SEO audits, or tailored Excel/automation work: reach Ethan Sawyer directly at <a href="mailto:ethansawyer.pgh@gmail.com">ethansawyer.pgh@gmail.com</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <span>&copy; 2026 Sawyer Digital Tools · Operated by Ethan Sawyer (Pittsburgh, PA)</span>
+        <span>Support: <a href="mailto:ethansawyer.pgh@gmail.com">ethansawyer.pgh@gmail.com</a></span>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    function fmtUsd(n) {
+      var sign = n < 0 ? '-' : '';
+      return sign + '$' + Math.round(Math.abs(n)).toLocaleString('en-US');
+    }
+    function updateVa() {
+      var price = Math.max(0, Number(document.getElementById('vaPrice').value) || 0);
+      var rate = Math.max(0.01, Number(document.getElementById('vaRate').value) || 6) / 100 / 12;
+      var rent = Math.max(0, Number(document.getElementById('vaRent').value) || 0);
+      var taxIns = Math.max(0, Number(document.getElementById('vaTaxIns').value) || 0);
+      var resPct = Math.max(0, Number(document.getElementById('vaReserve').value) || 0) / 100;
+      var loan = price * 1.0215; // Standard first-use 0%-down VA funding fee (2.15%)
+      var n = 360;
+      var pi = loan * (rate * Math.pow(1 + rate, n)) / (Math.pow(1 + rate, n) - 1);
+      var reserves = rent * resPct;
+      var totalCost = pi + taxIns + reserves;
+      var cf = rent - totalCost;
+      var noi = rent - taxIns - reserves;
+      var dscr = pi > 0 ? noi / pi : 0;
+      document.getElementById('outVaPi').textContent = fmtUsd(pi);
+      document.getElementById('outVaTotal').textContent = fmtUsd(totalCost);
+      var cfEl = document.getElementById('outVaCf');
+      cfEl.textContent = fmtUsd(cf);
+      cfEl.style.color = cf >= 0 ? '#245B3B' : '#A61B1B';
+      document.getElementById('outVaDscr').textContent = dscr.toFixed(2) + 'x';
+    }
+    function updateGpu() {
+      var cost = Math.max(0, Number(document.getElementById('gpuCost').value) || 0);
+      var hrs = Math.max(0, Number(document.getElementById('gpuHours').value) || 0);
+      var cRate = Math.max(0, Number(document.getElementById('cloudRate').value) || 0);
+      var eRate = Math.max(0, Number(document.getElementById('elecRate').value) || 0);
+      var cloudMo = hrs * cRate;
+      var powerMo = hrs * 0.35 * eRate;
+      var saveMo = cloudMo - powerMo;
+      var payback = saveMo > 0 ? (cost / saveMo) : 0;
+      document.getElementById('outCloudMo').textContent = fmtUsd(cloudMo);
+      document.getElementById('outLocalPower').textContent = fmtUsd(powerMo);
+      document.getElementById('outGpuSave').textContent = fmtUsd(saveMo);
+      document.getElementById('outPayback').textContent = saveMo > 0 ? payback.toFixed(1) + ' mo' : 'N/A';
+    }
+    document.querySelectorAll('.c-tab').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.c-tab').forEach(function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        var which = btn.getAttribute('data-calc');
+        document.getElementById('calc-va').style.display = which === 'va' ? 'grid' : 'none';
+        document.getElementById('calc-gpu').style.display = which === 'gpu' ? 'grid' : 'none';
+      });
+    });
+    ['vaPrice','vaRate','vaRent','vaTaxIns','vaReserve'].forEach(function(id) {
+      document.getElementById(id).addEventListener('input', updateVa);
+    });
+    ['gpuCost','gpuHours','cloudRate','elecRate'].forEach(function(id) {
+      document.getElementById(id).addEventListener('input', updateGpu);
+    });
+    updateVa();
+    updateGpu();
+  </script>
+</body>
+</html>
