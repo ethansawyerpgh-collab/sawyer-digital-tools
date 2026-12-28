@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free LocalBusiness &amp; Product JSON-LD + Open Graph Tag Generator — Sawyer Digital Tools</title>
+  <meta name="description" content="Generate clean, valid LocalBusiness JSON-LD structured data, Open Graph social preview tags, and canonical HTML tags for small business websites in 10 seconds.">
+  <link rel="canonical" href="https://ethansawyerpgh-collab.github.io/sawyer-digital-tools/tools/smb-schema-meta-generator.html">
+  <style>
+    :root { --bg:#F7F5F0; --card:#FFFFFF; --ink:#1A1917; --muted:#5A5852; --line:#E2DDD2; --accent:#1B4D3E; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter,-apple-system,sans-serif; line-height:1.55; padding:26px 18px 60px; }
+    .wrap { max-width:980px; margin:0 auto; }
+    nav { margin-bottom:18px; font-size:13.5px; }
+    nav a { color:var(--accent); font-weight:600; text-decoration:none; }
+    h1 { font-size:29px; margin:0 0 8px; letter-spacing:-0.02em; }
+    .sub { color:var(--muted); margin:0 0 22px; font-size:15px; }
+    .grid { display:grid; grid-template-columns:1fr 1.15fr; gap:18px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:20px; }
+    label { display:block; font-size:12.5px; font-weight:600; color:var(--muted); margin:10px 0 4px; }
+    input, select { width:100%; padding:9px 10px; border:1px solid #CFC9BC; border-radius:6px; font-size:14px; font-family:inherit; background:#fff; }
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    pre { background:#131B18; color:#E7F5EE; padding:14px; border-radius:6px; overflow-x:auto; font-size:12px; line-height:1.5; margin:0; white-space:pre-wrap; word-break:break-word; }
+    .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+    button, .cta-btn { background:var(--accent); color:#fff; border:0; border-radius:6px; padding:9px 14px; font-size:13.5px; font-weight:600; cursor:pointer; text-decoration:none; display:inline-block; }
+    .cta { margin-top:22px; background:#182420; color:#F5F2EB; border-radius:8px; padding:20px 22px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    .cta p { margin:4px 0 0; color:#CFE0D9; font-size:13.5px; }
+    .cta a { background:#34D399; color:#0B1E17; }
+    @media (max-width:820px){ .grid{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav><a href="../index.html">&larr; Back to Sawyer Digital Tools</a></nav>
+    <h1>LocalBusiness JSON-LD &amp; Open Graph Markup Generator</h1>
+    <p class="sub">Fix missing Google rich-snippet schema, broken iMessage/Slack link previews, and missing canonical URLs on Shopify, Squarespace, WordPress, or static sites in 10 seconds.</p>
+
+    <div class="grid">
+      <div class="card">
+        <label for="biz-name">Business / Workshop Name</label>
+        <input id="biz-name" value="Allegheny Custom Woodworks">
+        <label for="biz-url">Canonical Homepage URL</label>
+        <input id="biz-url" value="https://exampleworkshop.com/">
+        <label for="biz-desc">Meta &amp; Social Description (120–155 chars)</label>
+        <input id="biz-desc" value="Handcrafted American hardwood furniture and heirloom tables built to order in Pittsburgh, PA.">
+        <div class="row2">
+          <div>
+            <label for="biz-city">City</label>
+            <input id="biz-city" value="Pittsburgh">
+          </div>
+          <div>
+            <label for="biz-state">State / Region</label>
+            <input id="biz-state" value="PA">
+          </div>
+        </div>
+        <div class="row2">
+          <div>
+            <label for="biz-phone">Phone (optional)</label>
+            <input id="biz-phone" value="+1-412-555-0199">
+          </div>
+          <div>
+            <label for="biz-price">Typical Price Tier</label>
+            <select id="biz-price">
+              <option value="$$">$$ (Mid-Range)</option>
+              <option value="$$$" selected>$$$ (Bespoke / High-Ticket)</option>
+              <option value="$$$$">$$$$ (Luxury / Custom)</option>
+            </select>
+          </div>
+        </div>
+        <label for="biz-img">Open Graph Share Image URL (1200×630)</label>
+        <input id="biz-img" value="https://exampleworkshop.com/assets/share-card.jpg">
+        <div class="actions">
+          <button id="btn-copy" type="button">Copy Full HTML Snippet</button>
+          <span id="copy-msg" style="font-size:13px;color:var(--accent);font-weight:600;align-self:center;"></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <label style="margin-top:0;">Ready-to-Paste <code>&lt;head&gt;</code> Remediation Snippet</label>
+        <pre id="out-code"></pre>
+      </div>
+    </div>
+
+    <div class="cta">
+      <div>
+        <strong>Want Automated Multi-Page Audits &amp; Client Proposal Generation?</strong>
+        <p>Run <strong>SiteSweep CLI ($29)</strong> across any domain to detect missing Schema, broken OG tags, duplicate H1s, and missing alt attributes automatically.</p>
+      </div>
+      <a class="cta-btn" href="https://buy.polar.sh/polar_cl_mnswnNZhNHEu8Rh7pf53FGJY7O1PmOVIAfY6s4IXKTM" target="_blank" rel="noopener">Get SiteSweep CLI ($29)</a>
+    </div>
+  </div>
+
+  <script>
+    const ids = ['biz-name', 'biz-url', 'biz-desc', 'biz-city', 'biz-state', 'biz-phone', 'biz-price', 'biz-img'];
+    const out = document.getElementById('out-code');
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    function build() {
+      const name = document.getElementById('biz-name').value.trim() || 'Your Business';
+      const url = document.getElementById('biz-url').value.trim() || 'https://example.com/';
+      const desc = document.getElementById('biz-desc').value.trim();
+      const city = document.getElementById('biz-city').value.trim();
+      const state = document.getElementById('biz-state').value.trim();
+      const phone = document.getElementById('biz-phone').value.trim();
+      const price = document.getElementById('biz-price').value;
+      const img = document.getElementById('biz-img').value.trim();
+
+      const ld = {
+        '@context': 'https://schema.org',
+        '@type': 'LocalBusiness',
+        name,
+        url,
+        description: desc,
+        priceRange: price,
+        image: img || undefined,
+        telephone: phone || undefined,
+        address: (city || state) ? { '@type': 'PostalAddress', addressLocality: city, addressRegion: state, addressCountry: 'US' } : undefined,
+      };
+      const cleanLd = JSON.stringify(ld, null, 2);
+      const snippet = [
+        `<link rel="canonical" href="${esc(url)}">`,
+        `<meta name="description" content="${esc(desc)}">`,
+        `<meta property="og:type" content="website">`,
+        `<meta property="og:title" content="${esc(name)}">`,
+        `<meta property="og:description" content="${esc(desc)}">`,
+        `<meta property="og:url" content="${esc(url)}">`,
+        img ? `<meta property="og:image" content="${esc(img)}">` : '',
+        `<meta name="twitter:card" content="summary_large_image">`,
+        `<script type="application/ld+json">`,
+        cleanLd,
+        `<\/script>`,
+      ].filter(Boolean).join('\n');
+      out.textContent = snippet;
+    }
+    ids.forEach(id => document.getElementById(id).addEventListener('input', build));
+    document.getElementById('btn-copy').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(out.textContent);
+        document.getElementById('copy-msg').textContent = 'Copied to clipboard!';
+        setTimeout(() => { document.getElementById('copy-msg').textContent = ''; }, 2500);
+      } catch {
+        document.getElementById('copy-msg').textContent = 'Select snippet & press Ctrl+C';
+      }
+    });
+    build();
+  </script>
+</body>
+</html>

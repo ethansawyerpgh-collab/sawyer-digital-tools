@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud GPU QLoRA Training &amp; Local Hardware Break-Even Calculator — Sawyer Digital Tools</title>
+  <meta name="description" content="Compare cloud GPU rental costs (RTX 4090, A100 80GB, H100 80GB) for QLoRA fine-tuning and self-hosted LLM inference versus buying local GPU hardware.">
+  <link rel="canonical" href="https://ethansawyerpgh-collab.github.io/sawyer-digital-tools/tools/gpu-qlora-cost-estimator.html">
+  <style>
+    :root { --bg:#F7F5F0; --card:#FFFFFF; --ink:#1A1917; --muted:#5A5852; --line:#E2DDD2; --accent:#1B4D3E; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter,-apple-system,sans-serif; line-height:1.55; padding:26px 18px 60px; }
+    .wrap { max-width:960px; margin:0 auto; }
+    nav { margin-bottom:18px; font-size:13.5px; }
+    nav a { color:var(--accent); font-weight:600; text-decoration:none; }
+    h1 { font-size:29px; margin:0 0 8px; letter-spacing:-0.02em; }
+    .sub { color:var(--muted); margin:0 0 22px; font-size:15px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:20px; }
+    label { display:block; font-size:12.5px; font-weight:600; color:var(--muted); margin:10px 0 4px; }
+    input, select { width:100%; padding:9px 10px; border:1px solid #CFC9BC; border-radius:6px; font-size:14px; font-family:inherit; background:#fff; }
+    .kpis { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .kpi { background:#F5F2EB; border:1px solid var(--line); border-radius:6px; padding:12px; }
+    .kpi .k { font-size:11px; text-transform:uppercase; color:var(--muted); letter-spacing:.6px; }
+    .kpi .v { font-size:24px; font-weight:700; color:var(--ink); margin-top:4px; }
+    .verdict { margin-top:14px; padding:12px 14px; border-radius:6px; background:#E6F4EC; color:#1B5E34; font-size:13.8px; font-weight:600; }
+    .cta { margin-top:22px; background:#182420; color:#F5F2EB; border-radius:8px; padding:20px 22px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    .cta p { margin:4px 0 0; color:#CFE0D9; font-size:13.5px; }
+    .cta a { background:#34D399; color:#0B1E17; padding:9px 14px; border-radius:6px; font-weight:700; font-size:13.5px; text-decoration:none; }
+    @media (max-width:780px){ .grid{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav><a href="../index.html">&larr; Back to Sawyer Digital Tools</a></nav>
+    <h1>Cloud GPU QLoRA &amp; Hardware Break-Even Calculator</h1>
+    <p class="sub">Decide whether to rent spot H100/A100/4090 cloud compute or buy a local GPU rig based on your monthly training hours, local electricity rate, and token workload.</p>
+
+    <div class="grid">
+      <div class="card">
+        <label for="gpu-tier">Cloud GPU Tier</label>
+        <select id="gpu-tier">
+          <option value="0.42">RTX 4090 24GB Spot (~$0.42/hr)</option>
+          <option value="1.29" selected>A100 80GB SXM (~$1.29/hr)</option>
+          <option value="2.39">H100 80GB SXM (~$2.39/hr)</option>
+          <option value="4.10">B200 180GB (~$4.10/hr)</option>
+        </select>
+        <label for="hours-mo">Active GPU Training / Inference Hours per Month</label>
+        <input id="hours-mo" type="number" min="1" max="744" value="90">
+        <label for="rig-cost">Local GPU Rig Upfront Cost ($ USD)</label>
+        <input id="rig-cost" type="number" min="500" max="50000" value="3200">
+        <label for="watts">Local Rig Wall Power Draw Under Load (Watts)</label>
+        <input id="watts" type="number" min="100" max="2500" value="550">
+        <label for="kwh">Electricity Rate ($/kWh)</label>
+        <input id="kwh" type="number" step="0.01" min="0.05" max="0.80" value="0.16">
+      </div>
+
+      <div class="card">
+        <div class="kpis">
+          <div class="kpi"><div class="k">Cloud Monthly Spend</div><div class="v" id="k-cloud">$0</div></div>
+          <div class="kpi"><div class="k">Local Power / Month</div><div class="v" id="k-power">$0</div></div>
+          <div class="kpi"><div class="k">Net Monthly Savings</div><div class="v" id="k-save">$0</div></div>
+          <div class="kpi"><div class="k">Hardware Payback</div><div class="v" id="k-payback">—</div></div>
+        </div>
+        <div class="verdict" id="verdict">Adjust inputs to compute exact break-even horizon.</div>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:12px;">Formula: <code>Payback Months = Rig Cost / (Cloud Hourly × Hours − (Watts/1000 × Hours × $/kWh))</code>. Cloud spot bursts win for sporadic QLoRA runs (&lt;40 hrs/mo); local rigs pay back fast above ~120 hrs/mo.</p>
+      </div>
+    </div>
+
+    <div class="cta">
+      <div>
+        <strong>Modeling Full AI SaaS Gross Margins &amp; Token Routing?</strong>
+        <p>Deploy our <strong>AI SaaS Unit Economics Cloudflare Worker API ($29)</strong> with live margin, cache hit-rate, and payback endpoints.</p>
+      </div>
+      <a href="https://buy.polar.sh/polar_cl_9JxTXH2QHemn5JU9ipkqLOnkOxrecPj5obgxe2kvm7d" target="_blank" rel="noopener">Get AI SaaS Worker Kit ($29)</a>
+    </div>
+  </div>
+
+  <script>
+    const ids = ['gpu-tier', 'hours-mo', 'rig-cost', 'watts', 'kwh'];
+    function calc() {
+      const rate = Number(document.getElementById('gpu-tier').value) || 0;
+      const hrs = Math.max(0, Number(document.getElementById('hours-mo').value) || 0);
+      const rig = Math.max(0, Number(document.getElementById('rig-cost').value) || 0);
+      const watts = Math.max(0, Number(document.getElementById('watts').value) || 0);
+      const kwh = Math.max(0, Number(document.getElementById('kwh').value) || 0);
+
+      const cloudMo = rate * hrs;
+      const powerMo = (watts / 1000) * hrs * kwh;
+      const saveMo = cloudMo - powerMo;
+      const payback = saveMo > 0 ? rig / saveMo : Infinity;
+
+      document.getElementById('k-cloud').textContent = `$${cloudMo.toFixed(2)}`;
+      document.getElementById('k-power').textContent = `$${powerMo.toFixed(2)}`;
+      document.getElementById('k-save').textContent = `$${saveMo.toFixed(2)}`;
+      document.getElementById('k-payback').textContent = Number.isFinite(payback) ? `${payback.toFixed(1)} mo` : 'Never';
+
+      const v = document.getElementById('verdict');
+      if (!Number.isFinite(payback) || payback > 36) {
+        v.textContent = 'Recommendation: RENT CLOUD SPOT GPUs. Local hardware payback exceeds 36 months at this utilization.';
+      } else if (payback <= 14) {
+        v.textContent = `Recommendation: BUY LOCAL HARDWARE. Pays for itself in ${payback.toFixed(1)} months, saving ~$${(saveMo * 12).toFixed(0)}/year thereafter.`;
+      } else {
+        v.textContent = `Recommendation: HYBRID BURST. Payback is ${payback.toFixed(1)} months — run 24/7 base tasks locally and burst heavy QLoRA jobs to spot H100/A100.`;
+      }
+    }
+    ids.forEach(id => document.getElementById(id).addEventListener('input', calc));
+    calc();
+  </script>
+</body>
+</html>
