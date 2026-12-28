@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP JSON-RPC 2.0 Tool Schema Validator &amp; Tester | Sawyer Digital Tools</title>
+<meta name="description" content="Free browser-based Model Context Protocol (MCP) JSON-RPC 2.0 request and tool inputSchema validator for Claude Desktop, Cursor, and AI agent developers.">
+<link rel="canonical" href="https://ethansawyerpgh-collab.github.io/sawyer-digital-tools/tools/mcp-jsonrpc-validator.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"MCP JSON-RPC 2.0 Tool Schema Validator","description":"Validate Model Context Protocol (MCP) JSON-RPC 2.0 tools/list definitions and tools/call request payloads locally in the browser.","applicationCategory":"DeveloperApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&family=Inter:wght@400;500;600&display=swap');
+  :root{--paper:#F8F6F1;--surface:#FFFFFF;--ink:#191816;--muted:#5A5853;--rule:#E4DFD4;--accent:#1F3A56;--ok:#245B3B;--bad:#A61B1B;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',-apple-system,sans-serif;line-height:1.6;padding:28px 20px 64px}
+  .wrap{max-width:960px;margin:0 auto}
+  a{color:var(--accent);text-decoration:none;font-weight:500}
+  a:hover{text-decoration:underline}
+  h1,h2{font-family:'Newsreader',Georgia,serif;font-weight:500;margin:0 0 10px}
+  h1{font-size:34px;line-height:1.15}
+  .card{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:24px;margin-bottom:18px}
+  textarea{width:100%;min-height:210px;padding:12px;border-radius:4px;border:1px solid var(--rule);background:#FAF8F3;color:var(--ink);font:12.5px/1.5 ui-monospace,Consolas,monospace}
+  .btn-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+  button{padding:8px 14px;border-radius:4px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-size:13px;font-weight:600;cursor:pointer}
+  button.sec{background:transparent;color:var(--ink);border-color:var(--rule)}
+  ul{margin:10px 0 0;padding-left:18px;font-size:13.5px}
+  .pass{color:var(--ok);font-weight:600}
+  .fail{color:var(--bad);font-weight:600}
+  .cta{background:#1F3A56;color:#FFFFFF;border-radius:4px;padding:24px 26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+  .cta h2{color:#FFFFFF;margin:0 0 4px;font-size:22px}
+  .cta p{margin:0;color:#D8E4F0;font-size:13.8px;max-width:540px}
+  .cta-btn{background:#FFFFFF;color:#1F3A56;padding:11px 20px;border-radius:4px;font-weight:600;font-size:13.5px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p><a href="../">&larr; Back to Sawyer Digital Tools</a> &nbsp;&middot;&nbsp; <a href="./dcf-wacc-calculator.html">DCF &amp; WACC</a> &nbsp;&middot;&nbsp; <a href="./website-audit-roi.html">HTML Auditor</a></p>
+  <h1>MCP JSON-RPC 2.0 Tool Schema Validator</h1>
+  <p style="color:var(--muted);margin:0 0 20px;">Lint Model Context Protocol (`tools/list`, `tools/call`, or tool descriptor) payloads for strict JSON-RPC 2.0 and JSON Schema compliance before deploying to Claude Desktop, Cursor, or Antigravity.</p>
+
+  <div class="card">
+    <h2>Paste MCP JSON-RPC Payload or Tool Schema</h2>
+    <div class="btn-row">
+      <button type="button" id="runBtn">Validate Schema</button>
+      <button type="button" class="sec" id="exCall">Load tools/call Example</button>
+      <button type="button" class="sec" id="exTool">Load Tool Definition Example</button>
+    </div>
+    <textarea id="inp" spellcheck="false"></textarea>
+    <div id="verdict" style="margin-top:12px;font-size:14.5px"></div>
+    <ul id="checks"></ul>
+  </div>
+
+  <div class="cta">
+    <div>
+      <h2>Skip Boilerplate — Deploy Production-Tested Zero-Dependency MCP Servers</h2>
+      <p>Drop deterministic 64-bit math directly into Claude Desktop, Cursor, or Windsurf with our Applied Quant Math MCP Server ($19) or Aerospace &amp; Mechanical Physics MCP Server ($24).</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a class="cta-btn" href="https://buy.polar.sh/polar_cl_x0Zpi3soPlOD8LiNsNvcT1Jgi7ugflnjdgH5W1GSW0c" target="_blank" rel="noopener">Quant Math MCP ($19)</a>
+      <a class="cta-btn" href="https://buy.polar.sh/polar_cl_1Hq8hLKOKFRhVBiJ9GloWHlRVYfP2aweNFLYA2YqLvL" target="_blank" rel="noopener">Aero/Mech Physics MCP ($24)</a>
+    </div>
+  </div>
+</div>
+<script>
+var EX_CALL = JSON.stringify({
+  jsonrpc: "2.0",
+  id: 1,
+  method: "tools/call",
+  params: { name: "black_scholes_greeks", arguments: { spot: 195, strike: 200, daysToExpiry: 30, riskFreeRate: 0.045, volatility: 0.28, optionType: "call" } }
+}, null, 2);
+
+var EX_TOOL = JSON.stringify({
+  name: "kelly_position_size",
+  description: "Compute exact full and fractional Kelly criterion position size with fee-adjusted payoff ratio.",
+  inputSchema: {
+    type: "object",
+    properties: {
+      bankrollUsd: { type: "number", description: "Account equity in USD" },
+      winProbability: { type: "number", description: "Empirical win probability between 0 and 1" },
+      payoffRatio: { type: "number", description: "Net win/loss ratio b" }
+    },
+    required: ["bankrollUsd", "winProbability", "payoffRatio"]
+  }
+}, null, 2);
+
+function validate(){
+  var checks = [];
+  var raw = document.getElementById('inp').value.trim();
+  var obj;
+  try { obj = JSON.parse(raw); checks.push({ ok: true, msg: 'Valid UTF-8 JSON syntax' }); }
+  catch (e) {
+    document.getElementById('verdict').innerHTML = '<span class="fail">INVALID JSON:</span> ' + e.message;
+    document.getElementById('checks').innerHTML = '';
+    return;
+  }
+  if (obj.jsonrpc !== undefined || obj.method !== undefined) {
+    checks.push({ ok: obj.jsonrpc === '2.0', msg: 'jsonrpc version === "2.0"' });
+    checks.push({ ok: typeof obj.method === 'string' && obj.method.length > 0, msg: 'method is a non-empty string (' + (obj.method || 'missing') + ')' });
+    checks.push({ ok: obj.id !== undefined, msg: 'Request id present (' + JSON.stringify(obj.id) + ')' });
+    if (obj.method === 'tools/call') {
+      checks.push({ ok: typeof obj.params?.name === 'string' && /^[a-zA-Z0-9_.-]{1,64}$/.test(obj.params.name), msg: 'params.name matches MCP identifier rules' });
+      checks.push({ ok: obj.params && typeof obj.params.arguments === 'object' && !Array.isArray(obj.params.arguments), msg: 'params.arguments is a JSON object' });
+    }
+  } else if (obj.inputSchema || obj.name) {
+    checks.push({ ok: typeof obj.name === 'string' && /^[a-zA-Z0-9_.-]{1,64}$/.test(obj.name), msg: 'Tool name matches MCP pattern ^[a-zA-Z0-9_.-]{1,64}$' });
+    checks.push({ ok: typeof obj.description === 'string' && obj.description.length >= 12, msg: 'Tool description is descriptive (>=12 chars)' });
+    checks.push({ ok: obj.inputSchema?.type === 'object', msg: 'inputSchema.type === "object"' });
+    var props = obj.inputSchema?.properties || {};
+    var req = Array.isArray(obj.inputSchema?.required) ? obj.inputSchema.required : [];
+    var missingReq = req.filter(function(k){ return !Object.prototype.hasOwnProperty.call(props, k); });
+    checks.push({ ok: missingReq.length === 0, msg: missingReq.length === 0 ? 'All required keys exist in inputSchema.properties' : 'Required keys missing from properties: ' + missingReq.join(', ') });
+  } else {
+    checks.push({ ok: false, msg: 'Unrecognized MCP structure — provide either a JSON-RPC 2.0 envelope (jsonrpc + method) or a Tool definition (name + inputSchema).' });
+  }
+  var passed = checks.filter(function(c){ return c.ok; }).length;
+  document.getElementById('verdict').innerHTML = passed === checks.length
+    ? '<span class="pass">PASS (' + passed + '/' + checks.length + ' checks) — Ready for MCP clients.</span>'
+    : '<span class="fail">NEEDS FIX (' + passed + '/' + checks.length + ' checks passed)</span>';
+  document.getElementById('checks').innerHTML = checks.map(function(c){
+    return '<li><span class="' + (c.ok ? 'pass' : 'fail') + '">' + (c.ok ? 'PASS' : 'FAIL') + '</span> &mdash; ' + c.msg + '</li>';
+  }).join('');
+}
+document.getElementById('runBtn').addEventListener('click', validate);
+document.getElementById('exCall').addEventListener('click', function(){ document.getElementById('inp').value = EX_CALL; validate(); });
+document.getElementById('exTool').addEventListener('click', function(){ document.getElementById('inp').value = EX_TOOL; validate(); });
+document.getElementById('inp').value = EX_TOOL;
+validate();
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Print Filament Cost, Print Margin &amp; Clearance Calculator | Sawyer Digital Tools</title>
+<meta name="description" content="Free interactive FDM 3D printing cost calculator for PLA, PETG, ABS, ASA, and TPU filament weight, kWh electricity, nozzle clearance tolerance, and Etsy/batch pricing margin.">
+<link rel="canonical" href="https://ethansawyerpgh-collab.github.io/sawyer-digital-tools/tools/3d-print-filament-cost.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"3D Print Filament Cost & Tolerance Calculator","description":"Calculate FDM filament spool cost, electricity draw, failure buffer, and snap-fit mechanical tolerances for PLA, PETG, ABS, and TPU.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&family=Inter:wght@400;500;600&display=swap');
+  :root{--paper:#F8F6F1;--surface:#FFFFFF;--ink:#191816;--muted:#5A5853;--rule:#E4DFD4;--accent:#1F3A56;--ok:#245B3B;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',-apple-system,sans-serif;line-height:1.6;padding:28px 20px 64px}
+  .wrap{max-width:940px;margin:0 auto}
+  a{color:var(--accent);text-decoration:none;font-weight:500}
+  a:hover{text-decoration:underline}
+  h1,h2{font-family:'Newsreader',Georgia,serif;font-weight:500;margin:0 0 10px}
+  h1{font-size:34px;line-height:1.15}
+  .card{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:24px;margin-bottom:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}
+  label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted);font-weight:500}
+  input,select{padding:9px 11px;border-radius:4px;border:1px solid var(--rule);background:#FAF8F3;color:var(--ink);font-size:15px;font-family:inherit}
+  .out{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:18px}
+  .m{background:#FAF8F3;border:1px solid var(--rule);border-radius:4px;padding:12px 14px;font-size:12px;color:var(--muted)}
+  .m strong{display:block;font-family:'Newsreader',Georgia,serif;font-size:22px;color:var(--ink);margin-top:3px}
+  .cta{background:#1F3A56;color:#FFFFFF;border-radius:4px;padding:24px 26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+  .cta h2{color:#FFFFFF;margin:0 0 4px;font-size:22px}
+  .cta p{margin:0;color:#D8E4F0;font-size:13.8px;max-width:560px}
+  .cta-btn{background:#FFFFFF;color:#1F3A56;padding:11px 20px;border-radius:4px;font-weight:600;font-size:13.5px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p><a href="../">&larr; Back to Sawyer Digital Tools</a> &nbsp;&middot;&nbsp; <a href="./dcf-wacc-calculator.html">DCF &amp; WACC</a> &nbsp;&middot;&nbsp; <a href="./mcp-jsonrpc-validator.html">MCP Validator</a></p>
+  <h1>3D Print Filament Cost, Margin &amp; Clearance Calculator</h1>
+  <p style="color:var(--muted);margin:0 0 20px;">Estimate exact material cost, power consumption, scrap allowance, batch retail price, and recommended FDM snap-fit tolerances before slicing.</p>
+
+  <div class="card">
+    <h2>1. Print Job Cost &amp; Batch Margin</h2>
+    <div class="grid">
+      <label>Filament Material
+        <select id="mat">
+          <option value="pla" selected>PLA / PLA+ (1.24 g/cm³)</option>
+          <option value="petg">PETG (1.27 g/cm³)</option>
+          <option value="abs">ABS / ASA (1.05 g/cm³)</option>
+          <option value="tpu">TPU 95A (1.21 g/cm³)</option>
+        </select>
+      </label>
+      <label>Sliced Part Weight (g)<input id="grams" type="number" step="1" value="85"></label>
+      <label>1 kg Spool Price ($)<input id="spool" type="number" step="0.5" value="22"></label>
+      <label>Print Time (hours)<input id="hours" type="number" step="0.25" value="3.5"></label>
+      <label>Printer Avg Draw (W)<input id="watts" type="number" step="10" value="180"></label>
+      <label>Electricity ($/kWh)<input id="kwh" type="number" step="0.01" value="0.16"></label>
+      <label>Failure / Purge Buffer (%)<input id="scrap" type="number" step="1" value="10"></label>
+      <label>Target Retail Price ($)<input id="retail" type="number" step="1" value="18"></label>
+    </div>
+    <div id="costOut" class="out"></div>
+  </div>
+
+  <div class="card">
+    <h2>2. Recommended FDM Fit Clearances (0.4 mm Nozzle)</h2>
+    <div id="fitOut" class="out"></div>
+  </div>
+
+  <div class="cta">
+    <div>
+      <h2>Want Support-Free Modular Desk Organizer STLs Tuned for 220&times;220mm Beds?</h2>
+      <p>Grab the 3-Model Support-Free Desk Organization STL Bundle (cable comb, vertical laptop dock, modular tray) engineered with 45&deg; chamfers and zero wasted support filament.</p>
+    </div>
+    <a class="cta-btn" href="https://buy.polar.sh/polar_cl_SQBozIhYgOaXl0ZlX7KMuRtuAKGtW6MlDrjfG3WlmPG" target="_blank" rel="noopener">Get 3D STL Bundle ($12)</a>
+  </div>
+</div>
+<script>
+var FITS = {
+  pla:  { tight: '0.15 mm', slip: '0.25 mm', hinge: '0.35 mm', shrink: '0.2% – 0.3%' },
+  petg: { tight: '0.20 mm', slip: '0.30 mm', hinge: '0.40 mm', shrink: '0.3% – 0.5%' },
+  abs:  { tight: '0.22 mm', slip: '0.35 mm', hinge: '0.45 mm', shrink: '0.6% – 0.9%' },
+  tpu:  { tight: '0.10 mm', slip: '0.25 mm', hinge: '0.40 mm', shrink: '0.4% – 0.6%' }
+};
+function calc(){
+  var mat = document.getElementById('mat').value;
+  var grams = Math.max(0.1, +document.getElementById('grams').value || 0);
+  var spool = Math.max(0, +document.getElementById('spool').value || 0);
+  var hours = Math.max(0, +document.getElementById('hours').value || 0);
+  var watts = Math.max(0, +document.getElementById('watts').value || 0);
+  var kwh = Math.max(0, +document.getElementById('kwh').value || 0);
+  var scrap = Math.max(0, +document.getElementById('scrap').value || 0) / 100;
+  var retail = Math.max(0.01, +document.getElementById('retail').value || 1);
+
+  var filCost = (grams / 1000) * spool * (1 + scrap);
+  var pwrCost = ((watts * hours) / 1000) * kwh;
+  var wearCost = hours * 0.12;
+  var totalCost = filCost + pwrCost + wearCost;
+  var grossProfit = retail - totalCost;
+  var marginPct = (grossProfit / retail) * 100;
+  var partsPerSpool = Math.floor(1000 / (grams * (1 + scrap)));
+
+  document.getElementById('costOut').innerHTML =
+    '<div class="m">Filament + Scrap<strong>$' + filCost.toFixed(2) + '</strong></div>' +
+    '<div class="m">Power + Machine Wear<strong>$' + (pwrCost + wearCost).toFixed(2) + '</strong></div>' +
+    '<div class="m">Total Unit Cost<strong>$' + totalCost.toFixed(2) + '</strong></div>' +
+    '<div class="m">Gross Profit / Margin<strong style="color:var(--ok)">$' + grossProfit.toFixed(2) + ' (' + marginPct.toFixed(0) + '%)</strong></div>' +
+    '<div class="m">Parts / 1 kg Spool<strong>' + partsPerSpool + ' units</strong></div>';
+
+  var f = FITS[mat] || FITS.pla;
+  document.getElementById('fitOut').innerHTML =
+    '<div class="m">Press / Tight Fit<strong>' + f.tight + '</strong></div>' +
+    '<div class="m">Sliding / Slip Fit<strong>' + f.slip + '</strong></div>' +
+    '<div class="m">Print-in-Place Hinge<strong>' + f.hinge + '</strong></div>' +
+    '<div class="m">Typical Linear Shrinkage<strong>' + f.shrink + '</strong></div>';
+}
+document.querySelectorAll('input,select').forEach(function(el){ el.addEventListener('input', calc); el.addEventListener('change', calc); });
+calc();
+</script>
+</body>
+</html>
