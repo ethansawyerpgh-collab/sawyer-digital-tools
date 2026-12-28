@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drawdown Recovery, R-Multiple Expectancy &amp; Risk-of-Ruin Calculator | Sawyer Digital Tools</title>
+<meta name="description" content="Free interactive trading drawdown recovery, R-multiple expectancy, Half-Kelly sizing, and consecutive stop-out survival calculator for active crypto and equity traders.">
+<link rel="canonical" href="https://ethansawyerpgh-collab.github.io/sawyer-digital-tools/tools/drawdown-ruin-calculator.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Drawdown Recovery & Risk-of-Ruin Calculator","description":"Compute asymmetric drawdown recovery gain, fee-adjusted R-multiple expectancy, capped Kelly size, and losing-streak survival probability.","applicationCategory":"FinanceApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&family=Inter:wght@400;500;600&display=swap');
+  :root{--paper:#F8F6F1;--surface:#FFFFFF;--ink:#191816;--muted:#5A5853;--rule:#E4DFD4;--accent:#1F3A56;--ok:#245B3B;--bad:#A61B1B;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',-apple-system,sans-serif;line-height:1.6;padding:28px 20px 64px}
+  .wrap{max-width:940px;margin:0 auto}
+  a{color:var(--accent);text-decoration:none;font-weight:500}
+  a:hover{text-decoration:underline}
+  h1,h2{font-family:'Newsreader',Georgia,serif;font-weight:500;margin:0 0 10px}
+  h1{font-size:34px;line-height:1.15}
+  .card{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:24px;margin-bottom:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+  label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted);font-weight:500}
+  input{padding:9px 11px;border-radius:4px;border:1px solid var(--rule);background:#FAF8F3;color:var(--ink);font-size:15px;font-family:inherit}
+  .out{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:18px}
+  .m{background:#FAF8F3;border:1px solid var(--rule);border-radius:4px;padding:12px 14px;font-size:12px;color:var(--muted)}
+  .m strong{display:block;font-family:'Newsreader',Georgia,serif;font-size:22px;color:var(--ink);margin-top:3px}
+  .cta{background:#1F3A56;color:#FFFFFF;border-radius:4px;padding:24px 26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+  .cta h2{color:#FFFFFF;margin:0 0 4px;font-size:22px}
+  .cta p{margin:0;color:#D8E4F0;font-size:13.8px;max-width:560px}
+  .cta-btn{background:#FFFFFF;color:#1F3A56;padding:11px 20px;border-radius:4px;font-weight:600;font-size:13.5px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p><a href="../">&larr; Back to Sawyer Digital Tools</a> &nbsp;&middot;&nbsp; <a href="./options-greeks-kelly.html">Greeks &amp; Kelly</a> &nbsp;&middot;&nbsp; <a href="./dcf-wacc-calculator.html">DCF &amp; WACC</a></p>
+  <h1>Drawdown Recovery, R-Multiple Expectancy &amp; Survival Calculator</h1>
+  <p style="color:var(--muted);margin:0 0 20px;">Stress-test any active strategy's fee-adjusted expectancy, capped Half-Kelly position size, asymmetric drawdown recovery hurdle, and consecutive stop-out limit locally in your browser.</p>
+
+  <div class="card">
+    <h2>Strategy Parameters</h2>
+    <div class="grid">
+      <label>Account Equity ($)<input id="eq" type="number" step="50" value="1000"></label>
+      <label>Win Rate (%)<input id="wr" type="number" step="1" value="44"></label>
+      <label>Take-Profit Target (%)<input id="tp" type="number" step="0.5" value="8.0"></label>
+      <label>Hard Stop-Loss (%)<input id="sl" type="number" step="0.5" value="3.5"></label>
+      <label>Round-Trip Fees+Slip (bps)<input id="fee" type="number" step="5" value="80"></label>
+      <label>Risk Per Trade (% Equity)<input id="risk" type="number" step="0.25" value="2.5"></label>
+      <label>Max Drawdown Stop (%)<input id="maxDd" type="number" step="1" value="15"></label>
+    </div>
+    <div id="out" class="out"></div>
+  </div>
+
+  <div class="cta">
+    <div>
+      <h2>Want Full Options Greeks, Kelly Sizing &amp; Risk Journal in Excel?</h2>
+      <p>Download the unlocked Spreadsheet Math &amp; Analytical Formula Workbook (.xlsx, $24) or Applied Quant Math MCP Server ($19) with instant Polar.sh delivery.</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a class="cta-btn" href="https://buy.polar.sh/polar_cl_y6eSkJaSjcCBzQOhstqlqooAdCYSH2OpYQWIy1I03Vr" target="_blank" rel="noopener">Quant Risk Workbook ($24)</a>
+      <a class="cta-btn" href="https://buy.polar.sh/polar_cl_x0Zpi3soPlOD8LiNsNvcT1Jgi7ugflnjdgH5W1GSW0c" target="_blank" rel="noopener">Quant Math MCP ($19)</a>
+    </div>
+  </div>
+</div>
+<script>
+function calc(){
+  var eq = Math.max(1, +document.getElementById('eq').value || 1000);
+  var p = Math.max(0.01, Math.min(0.99, (+document.getElementById('wr').value || 44) / 100));
+  var q = 1 - p;
+  var tp = Math.max(0.1, +document.getElementById('tp').value || 8);
+  var sl = Math.max(0.1, +document.getElementById('sl').value || 3.5);
+  var feePct = Math.max(0, +document.getElementById('fee').value || 0) / 100;
+  var riskPct = Math.max(0.1, Math.min(50, +document.getElementById('risk').value || 2.5)) / 100;
+  var maxDd = Math.max(1, Math.min(90, +document.getElementById('maxDd').value || 15)) / 100;
+
+  var netWin = tp - feePct;
+  var netLoss = sl + feePct;
+  var rMult = netWin / netLoss;
+  var evPct = p * netWin - q * netLoss;
+  var fullKelly = Math.max(0, (p * rMult - q) / rMult);
+  var halfKellyUsd = Math.min(eq, eq * Math.min(0.45, fullKelly * 0.5));
+  var maxConsec = Math.floor(Math.log(1 - maxDd) / Math.log(1 - riskPct));
+  var recoveryPct = (maxDd / (1 - maxDd)) * 100;
+
+  document.getElementById('out').innerHTML =
+    '<div class="m">Net R-Multiple<strong>' + rMult.toFixed(2) + 'R</strong></div>' +
+    '<div class="m">Fee-Adjusted EV / Trade<strong style="color:' + (evPct >= 0 ? 'var(--ok)' : 'var(--bad)') + '">' + (evPct >= 0 ? '+' : '') + evPct.toFixed(2) + '%</strong></div>' +
+    '<div class="m">Capped Half-Kelly Size<strong>$' + halfKellyUsd.toFixed(0) + '</strong></div>' +
+    '<div class="m">Stop-Outs to Hit -' + (maxDd*100).toFixed(0) + '% CB<strong>' + maxConsec + ' losses</strong></div>' +
+    '<div class="m">Gain Needed to Recover CB<strong>+' + recoveryPct.toFixed(1) + '%</strong></div>';
+}
+document.querySelectorAll('input').forEach(function(el){ el.addEventListener('input', calc); });
+calc();
+</script>
+</body>
+</html>
