@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LLM API Token Cost &amp; Multi-Model Router Calculator (2026–2027) | Sawyer Digital Tools</title>
+<meta name="description" content="Free interactive LLM API token cost comparison across frontier proprietary models and open-weight Nebius/Nemotron/Qwen routers, with monthly spend and tiered routing savings.">
+<link rel="canonical" href="https://ethansawyerpgh-collab.github.io/sawyer-digital-tools/tools/llm-api-cost-calculator.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"LLM API Token Cost & Multi-Model Router Calculator","description":"Compare monthly LLM API spend across frontier proprietary models versus tiered fast/heavy open-weight model routing.","applicationCategory":"DeveloperApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&family=Inter:wght@400;500;600&display=swap');
+  :root{--paper:#F8F6F1;--surface:#FFFFFF;--ink:#191816;--muted:#5A5853;--rule:#E4DFD4;--accent:#1F3A56;--ok:#245B3B;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',-apple-system,sans-serif;line-height:1.6;padding:28px 20px 64px}
+  .wrap{max-width:960px;margin:0 auto}
+  a{color:var(--accent);text-decoration:none;font-weight:500}
+  a:hover{text-decoration:underline}
+  h1,h2{font-family:'Newsreader',Georgia,serif;font-weight:500;margin:0 0 10px}
+  h1{font-size:34px;line-height:1.15}
+  .card{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:24px;margin-bottom:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}
+  label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted);font-weight:500}
+  input{padding:9px 11px;border-radius:4px;border:1px solid var(--rule);background:#FAF8F3;color:var(--ink);font-size:15px;font-family:inherit}
+  .out{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:18px}
+  .m{background:#FAF8F3;border:1px solid var(--rule);border-radius:4px;padding:12px 14px;font-size:12px;color:var(--muted)}
+  .m strong{display:block;font-family:'Newsreader',Georgia,serif;font-size:22px;color:var(--ink);margin-top:3px}
+  table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.2px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.5px}
+  .cta{background:#1F3A56;color:#FFFFFF;border-radius:4px;padding:24px 26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+  .cta h2{color:#FFFFFF;margin:0 0 4px;font-size:22px}
+  .cta p{margin:0;color:#D8E4F0;font-size:13.8px;max-width:560px}
+  .cta-btn{background:#FFFFFF;color:#1F3A56;padding:11px 20px;border-radius:4px;font-weight:600;font-size:13.5px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p><a href="../">&larr; Back to Sawyer Digital Tools</a> &nbsp;&middot;&nbsp; <a href="./saas-unit-econ-spread.html">AI SaaS Margin</a> &nbsp;&middot;&nbsp; <a href="./mcp-jsonrpc-validator.html">MCP Validator</a></p>
+  <h1>LLM API Token Cost &amp; Tiered Multi-Model Router Calculator</h1>
+  <p style="color:var(--muted);margin:0 0 20px;">Compare monthly API spend when sending 100% of traffic to a frontier flagship model versus routing routine triage/extraction to fast open-weight models while reserving flagship reasoning for hard tasks.</p>
+
+  <div class="card">
+    <h2>Workload Parameters</h2>
+    <div class="grid">
+      <label>Monthly API Requests<input id="reqs" type="number" step="5000" value="150000"></label>
+      <label>Avg Input Tokens / Req<input id="inTok" type="number" step="100" value="1800"></label>
+      <label>Avg Output Tokens / Req<input id="outTok" type="number" step="50" value="450"></label>
+      <label>Routed to Fast Tier (%)<input id="fastPct" type="number" step="5" value="75"></label>
+      <label>Prompt Cache Hit Rate (%)<input id="cachePct" type="number" step="5" value="35"></label>
+    </div>
+    <div id="kpis" class="out"></div>
+    <table id="tbl"><thead><tr><th>Provider / Tier Profile</th><th>Input $/1M</th><th>Output $/1M</th><th>Monthly Spend</th><th>Annual Spend</th></tr></thead><tbody></tbody></table>
+  </div>
+
+  <div class="cta">
+    <div>
+      <h2>Need Production AI SaaS Margin &amp; Cloudflare Worker API Kits?</h2>
+      <p>Ship zero-dependency Cloudflare Worker token-margin APIs ($29) or deterministic MCP servers ($19–$24) directly from Sawyer Digital Tools.</p>
+    </div>
+    <a class="cta-btn" href="https://buy.polar.sh/polar_cl_9JxTXH2QHemn5JU9ipkqLOnkOxrecPj5obgxe2kvm7d" target="_blank" rel="noopener">AI SaaS API Kit ($29)</a>
+  </div>
+</div>
+<script>
+var MODELS = [
+  { name: 'Flagship Frontier (Baseline 100%)', inRate: 3.00, outRate: 15.00 },
+  { name: 'Mid-Tier Cloud Reasoning', inRate: 1.25, outRate: 5.00 },
+  { name: 'Fast Economy Tier (Flash / Mini)', inRate: 0.15, outRate: 0.60 },
+  { name: 'Open-Weight Heavy (Nemotron Super / Nebius)', inRate: 0.25, outRate: 0.75 },
+  { name: 'Open-Weight Fast (Nemotron Nano / Qwen)', inRate: 0.08, outRate: 0.24 }
+];
+function cost(inM, outM, m, cachePct) {
+  var effIn = inM * (1 - cachePct * 0.5);
+  return effIn * m.inRate + outM * m.outRate;
+}
+function calc(){
+  var reqs = Math.max(1, +document.getElementById('reqs').value || 1);
+  var inM = (reqs * Math.max(1, +document.getElementById('inTok').value || 0)) / 1e6;
+  var outM = (reqs * Math.max(1, +document.getElementById('outTok').value || 0)) / 1e6;
+  var fastShare = Math.max(0, Math.min(1, (+document.getElementById('fastPct').value || 0) / 100));
+  var cachePct = Math.max(0, Math.min(0.9, (+document.getElementById('cachePct').value || 0) / 100));
+
+  var baseMo = cost(inM, outM, MODELS[0], cachePct);
+  var routedMo = (1 - fastShare) * cost(inM, outM, MODELS[0], cachePct) + fastShare * cost(inM, outM, MODELS[4], cachePct);
+  var saveMo = Math.max(0, baseMo - routedMo);
+  var savePct = baseMo > 0 ? (saveMo / baseMo) * 100 : 0;
+
+  document.getElementById('kpis').innerHTML =
+    '<div class="m">Total Tokens / Mo<strong>' + (inM + outM).toFixed(1) + 'M</strong></div>' +
+    '<div class="m">100% Flagship Spend<strong>$' + baseMo.toFixed(0) + '/mo</strong></div>' +
+    '<div class="m">Tiered Router Spend<strong style="color:var(--ok)">$' + routedMo.toFixed(0) + '/mo</strong></div>' +
+    '<div class="m">Monthly Savings<strong style="color:var(--ok)">$' + saveMo.toFixed(0) + ' (' + savePct.toFixed(0) + '%)</strong></div>';
+
+  document.querySelector('#tbl tbody').innerHTML = MODELS.map(function(m){
+    var mo = cost(inM, outM, m, cachePct);
+    return '<tr><td>' + m.name + '</td><td>$' + m.inRate.toFixed(2) + '</td><td>$' + m.outRate.toFixed(2) + '</td><td><strong>$' + mo.toFixed(2) + '</strong></td><td>$' + (mo*12).toFixed(0) + '</td></tr>';
+  }).join('');
+}
+document.querySelectorAll('input').forEach(function(el){ el.addEventListener('input', calc); });
+calc();
+</script>
+</body>
+</html>
