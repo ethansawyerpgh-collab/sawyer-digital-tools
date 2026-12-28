@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Freelance Flat-Fee Quote &amp; After-Tax Net Cash Calculator — Sawyer Digital Tools</title>
+  <meta name="description" content="Calculate flat-rate client project pricing, 30% self-employment tax reserve, effective hourly rate, and monthly deals required to hit your net income target.">
+  <link rel="canonical" href="https://ethansawyerpgh-collab.github.io/sawyer-digital-tools/tools/freelance-flat-fee-calculator.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Freelance Flat-Fee & After-Tax Income Calculator","applicationCategory":"BusinessApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <style>
+    :root{--bg:#F7F5F0;--card:#FFFFFF;--ink:#1A1917;--muted:#5A5852;--line:#E2DDD2;--accent:#1B4D3E;}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,sans-serif;line-height:1.55;padding:26px 18px 60px}
+    .wrap{max-width:940px;margin:0 auto}
+    nav{margin-bottom:18px;font-size:13.5px}
+    nav a{color:var(--accent);font-weight:600;text-decoration:none}
+    h1{font-size:29px;margin:0 0 8px}
+    .sub{color:var(--muted);margin:0 0 22px;font-size:15px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px}
+    label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin:10px 0 4px}
+    input{width:100%;padding:9px 10px;border:1px solid #CFC9BC;border-radius:6px;font-size:14px;font-family:inherit;background:#fff}
+    .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .kpi{background:#F5F2EB;border:1px solid var(--line);border-radius:6px;padding:12px}
+    .kpi .k{font-size:11px;text-transform:uppercase;color:var(--muted);letter-spacing:.6px}
+    .kpi .v{font-size:23px;font-weight:700;color:var(--ink);margin-top:4px}
+    .note{margin-top:14px;padding:12px 14px;border-radius:6px;background:#E6F4EC;color:#1B5E34;font-size:13.5px;font-weight:600}
+    .cta{margin-top:22px;background:#182420;color:#F5F2EB;border-radius:8px;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .cta p{margin:4px 0 0;color:#CFE0D9;font-size:13.5px}
+    .cta a{background:#34D399;color:#0B1E17;padding:10px 16px;border-radius:6px;font-weight:700;font-size:13.5px;text-decoration:none}
+    @media(max-width:780px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav><a href="../index.html">&larr; Back to Sawyer Digital Tools</a> &middot; <a href="./smb-schema-meta-generator.html">SMB JSON-LD Fixer</a></nav>
+    <h1>Freelance Flat-Fee Quote &amp; After-Tax Net Cash Calculator</h1>
+    <p class="sub">Price technical web cleanups, audits, or engineering retainers backwards from your net cash goal after tax reserves and payment processing fees.</p>
+    <div class="grid">
+      <div class="card">
+        <label for="goalNet">Target Net Personal Cash ($)</label>
+        <input id="goalNet" type="number" value="10000" step="500">
+        <label for="quote">Flat Project Quote ($)</label>
+        <input id="quote" type="number" value="750" step="50">
+        <label for="hours">Estimated Delivery Hours per Project</label>
+        <input id="hours" type="number" value="4" step="0.5" min="0.5">
+        <label for="taxPct">Tax &amp; Self-Employment Reserve (%)</label>
+        <input id="taxPct" type="number" value="30" min="0" max="55" step="1">
+        <label for="reinvestPct">Business / Hardware Reinvestment (%)</label>
+        <input id="reinvestPct" type="number" value="10" min="0" max="40" step="1">
+      </div>
+      <div class="card">
+        <div class="kpis">
+          <div class="kpi"><div class="k">Net Keep per Deal</div><div class="v" id="k-net">$0</div></div>
+          <div class="kpi"><div class="k">Effective Hourly (Gross)</div><div class="v" id="k-hr">$0/hr</div></div>
+          <div class="kpi"><div class="k">Deals Needed for Goal</div><div class="v" id="k-deals">0</div></div>
+          <div class="kpi"><div class="k">Required Gross Revenue</div><div class="v" id="k-gross">$0</div></div>
+        </div>
+        <div class="note" id="note">Calculate exact deal count to cross your net cash milestone.</div>
+      </div>
+    </div>
+    <div class="cta">
+      <div>
+        <strong>Running Technical Website Audits for High-Ticket SMBs?</strong>
+        <p>Automate live HTML defect scanning and one-page proposal notes with <strong>SiteSweep CLI ($29)</strong>.</p>
+      </div>
+      <a href="https://buy.polar.sh/polar_cl_mnswnNZhNHEu8Rh7pf53FGJY7O1PmOVIAfY6s4IXKTM" target="_blank" rel="noopener">Get SiteSweep CLI ($29)</a>
+    </div>
+  </div>
+  <script>
+    function calc() {
+      const goal = Math.max(0, Number(document.getElementById('goalNet').value) || 0);
+      const quote = Math.max(1, Number(document.getElementById('quote').value) || 1);
+      const hrs = Math.max(0.25, Number(document.getElementById('hours').value) || 1);
+      const taxPct = Math.max(0, Math.min(60, Number(document.getElementById('taxPct').value) || 0));
+      const reinvPct = Math.max(0, Math.min(50, Number(document.getElementById('reinvestPct').value) || 0));
+
+      const keepFrac = Math.max(0.05, 1 - (taxPct + reinvPct) / 100 - 0.029); // Stripe 2.9% fee
+      const netPerDeal = quote * keepFrac;
+      const deals = Math.ceil(goal / netPerDeal);
+      const grossReq = deals * quote;
+      const effHr = quote / hrs;
+
+      document.getElementById('k-net').textContent = '$' + Math.round(netPerDeal).toLocaleString('en-US');
+      document.getElementById('k-hr').textContent = '$' + Math.round(effHr).toLocaleString('en-US') + '/hr';
+      document.getElementById('k-deals').textContent = String(deals);
+      document.getElementById('k-gross').textContent = '$' + Math.round(grossReq).toLocaleString('en-US');
+      document.getElementById('note').textContent = `Closing ${deals} flat-rate projects at $${quote.toLocaleString('en-US')} nets ~$${Math.round(deals * netPerDeal).toLocaleString('en-US')} personal cash (~${(deals * hrs).toFixed(0)} delivery hours total) while fully funding your ${taxPct}% tax & ${reinvPct}% hardware reserves.`;
+    }
+    ['goalNet','quote','hours','taxPct','reinvestPct'].forEach(id => document.getElementById(id).addEventListener('input', calc));
+    calc();
+  </script>
+</body>
+</html>

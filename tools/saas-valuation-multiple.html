@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SaaS Rule of 40 &amp; Exit Valuation Multiple Calculator — Sawyer Digital Tools</title>
+  <meta name="description" content="Calculate SaaS Rule of 40 score, implied EV/ARR exit valuation multiple, net revenue retention premium, and enterprise value range.">
+  <link rel="canonical" href="https://ethansawyerpgh-collab.github.io/sawyer-digital-tools/tools/saas-valuation-multiple.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SaaS Rule of 40 & Valuation Multiple Calculator","applicationCategory":"FinanceApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <style>
+    :root{--bg:#F7F5F0;--card:#FFFFFF;--ink:#1A1917;--muted:#5A5852;--line:#E2DDD2;--accent:#1B4D3E;}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,sans-serif;line-height:1.55;padding:26px 18px 60px}
+    .wrap{max-width:940px;margin:0 auto}
+    nav{margin-bottom:18px;font-size:13.5px}
+    nav a{color:var(--accent);font-weight:600;text-decoration:none}
+    h1{font-size:29px;margin:0 0 8px}
+    .sub{color:var(--muted);margin:0 0 22px;font-size:15px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px}
+    label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin:10px 0 4px}
+    input{width:100%;padding:9px 10px;border:1px solid #CFC9BC;border-radius:6px;font-size:14px;font-family:inherit;background:#fff}
+    .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .kpi{background:#F5F2EB;border:1px solid var(--line);border-radius:6px;padding:12px}
+    .kpi .k{font-size:11px;text-transform:uppercase;color:var(--muted);letter-spacing:.6px}
+    .kpi .v{font-size:23px;font-weight:700;color:var(--ink);margin-top:4px}
+    .note{margin-top:14px;padding:12px 14px;border-radius:6px;background:#E6F4EC;color:#1B5E34;font-size:13.5px;font-weight:600}
+    .cta{margin-top:22px;background:#182420;color:#F5F2EB;border-radius:8px;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .cta p{margin:4px 0 0;color:#CFE0D9;font-size:13.5px}
+    .cta a{background:#34D399;color:#0B1E17;padding:10px 16px;border-radius:6px;font-weight:700;font-size:13.5px;text-decoration:none}
+    @media(max-width:780px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav><a href="../index.html">&larr; Back to Sawyer Digital Tools</a> &middot; <a href="./dcf-wacc-calculator.html">5-Year DCF &amp; WACC</a></nav>
+    <h1>SaaS Rule of 40 &amp; EV/ARR Valuation Multiple Calculator</h1>
+    <p class="sub">Estimate private &amp; public B2B SaaS valuation bands from ARR growth, free cash flow margin, gross margin, and net dollar retention (NDR).</p>
+    <div class="grid">
+      <div class="card">
+        <label for="arr">Annual Recurring Revenue — ARR ($ Millions)</label>
+        <input id="arr" type="number" value="4.5" step="0.25" min="0.1">
+        <label for="growth">YoY ARR Growth Rate (%)</label>
+        <input id="growth" type="number" value="42" step="1">
+        <label for="fcf">Free Cash Flow / EBITDA Margin (%)</label>
+        <input id="fcf" type="number" value="8" step="1">
+        <label for="gm">Gross Margin (%)</label>
+        <input id="gm" type="number" value="78" min="20" max="98" step="1">
+        <label for="ndr">Net Dollar Retention — NDR (%)</label>
+        <input id="ndr" type="number" value="112" min="60" max="160" step="1">
+      </div>
+      <div class="card">
+        <div class="kpis">
+          <div class="kpi"><div class="k">Rule of 40 Score</div><div class="v" id="k-r40">50%</div></div>
+          <div class="kpi"><div class="k">Implied EV / ARR</div><div class="v" id="k-mult">6.5×</div></div>
+          <div class="kpi"><div class="k">Midpoint Enterprise Value</div><div class="v" id="k-ev">$0M</div></div>
+          <div class="kpi"><div class="k">Valuation Range (±15%)</div><div class="v" id="k-rng">$0M</div></div>
+        </div>
+        <div class="note" id="note">Rule of 40 benchmark ready.</div>
+      </div>
+    </div>
+    <div class="cta">
+      <div>
+        <strong>Need a Full 3-Statement Institutional DCF &amp; Sensitivity Workbook?</strong>
+        <p>Download our unlocked <strong>3-Statement DCF &amp; WACC Valuation Excel Model ($39)</strong> or <strong>AI SaaS Unit Economics Worker ($29)</strong>.</p>
+      </div>
+      <a href="https://buy.polar.sh/polar_cl_OIbfHGJrvUYLajMQqbH3KhiqF8CZtjypOl3Pw3gkBnI" target="_blank" rel="noopener">Get DCF &amp; WACC Model ($39)</a>
+    </div>
+  </div>
+  <script>
+    function calc() {
+      const arr = Math.max(0.05, Number(document.getElementById('arr').value) || 0);
+      const growth = Number(document.getElementById('growth').value) || 0;
+      const fcf = Number(document.getElementById('fcf').value) || 0;
+      const gm = Number(document.getElementById('gm').value) || 75;
+      const ndr = Number(document.getElementById('ndr').value) || 100;
+
+      const r40 = growth + fcf;
+      // Grounded B2B SaaS multiple heuristic anchored to Rule of 40, GM quality, and NDR expansion
+      let mult = 2.2 + Math.max(0, r40) * 0.085 + (gm - 70) * 0.05 + (ndr - 100) * 0.045;
+      mult = Math.max(1.2, Math.min(18.0, mult));
+      const ev = arr * mult;
+      const lo = ev * 0.85;
+      const hi = ev * 1.15;
+
+      document.getElementById('k-r40').textContent = r40.toFixed(1) + '%';
+      document.getElementById('k-mult').textContent = mult.toFixed(2) + '×';
+      document.getElementById('k-ev').textContent = '$' + ev.toFixed(2) + 'M';
+      document.getElementById('k-rng').textContent = `$${lo.toFixed(1)}M–$${hi.toFixed(1)}M`;
+      document.getElementById('note').textContent = r40 >= 40
+        ? `Top-quartile Rule of 40 (${r40.toFixed(0)}%). Strong institutional M&A / strategic buyer appeal.`
+        : `Below 40% Rule of 40 (${r40.toFixed(0)}%). Lifting gross margin above 75% or improving NDR expands exit multiple fastest.`;
+    }
+    ['arr','growth','fcf','gm','ndr'].forEach(id => document.getElementById(id).addEventListener('input', calc));
+    calc();
+  </script>
+</body>
+</html>
