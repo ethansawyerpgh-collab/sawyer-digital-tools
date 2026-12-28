@@ -103,8 +103,9 @@
       document.getElementById('k-fee').textContent = '$' + Math.round(feeUsd).toLocaleString('en-US');
       document.getElementById('k-loan').textContent = '$' + Math.round(finalLoan).toLocaleString('en-US');
       document.getElementById('k-pi').textContent = '$' + Math.round(pi).toLocaleString('en-US') + '/mo';
+      const savedExempt = Math.round(baseLoan * (getFeePct('first', downPct) / 100));
       document.getElementById('note').textContent = feePct === 0
-        ? 'VA Disability / Purple Heart Exemption applied: $0 funding fee saved!'
+        ? `VA Disability / Purple Heart Exemption applied: $0 funding fee (saving $${savedExempt.toLocaleString('en-US')} vs. standard first-use fee)!`
         : (rollIn
           ? `Rolling $${Math.round(feeUsd).toLocaleString('en-US')} into a 30-yr VA loan adds $${monthlyDelta.toFixed(2)}/mo to P&I. Putting 5% down drops subsequent-use fee from 3.30% to 1.50%.`
           : `Paying $${Math.round(feeUsd).toLocaleString('en-US')} upfront at closing keeps monthly P&I at $${Math.round(pi).toLocaleString('en-US')}/mo.`);
