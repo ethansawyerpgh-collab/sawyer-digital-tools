@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>eBay Resale &amp; Flipping Net Profit Margin Calculator — Sawyer Digital Tools</title>
+  <meta name="description" content="Compute exact net take-home profit, ROI %, total eBay final value + promoted ad fees, and max buy price for 30% ROI on every resale flip." />
+  <link rel="canonical" href="https://ethansawyerpgh-collab.github.io/sawyer-digital-tools/tools/ebay-flip-profit-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ethansawyerpgh-collab.github.io/sawyer-digital-tools/tools/ebay-flip-profit-calculator.html" />
+  <meta property="og:title" content="eBay Resale &amp; Flipping Net Profit Margin Calculator — Sawyer Digital Tools" />
+  <meta property="og:description" content="Compute exact net take-home profit, ROI %, total eBay final value + promoted ad fees, and max buy price for 30% ROI on every resale flip." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="eBay Resale &amp; Flipping Net Profit Margin Calculator — Sawyer Digital Tools" />
+  <meta name="twitter:description" content="Compute exact net take-home profit, ROI %, total eBay final value + promoted ad fees, and max buy price for 30% ROI on every resale flip." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"eBay Resale & Flipping Net Profit Margin Calculator","url":"https://ethansawyerpgh-collab.github.io/sawyer-digital-tools/tools/ebay-flip-profit-calculator.html","description":"Compute exact net take-home profit, ROI %, total eBay final value + promoted ad fees, and max buy price for 30% ROI on every resale flip.","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Ethan Sawyer"}}</script>
+  <style>
+    :root { --bg:#F7F5F0; --card:#FFFFFF; --ink:#1A1917; --muted:#5A5852; --line:#E2DDD2; --accent:#1F3A56; --ok:#1B5E34; --bad:#991B1B; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; line-height:1.55; padding:26px 18px 60px; }
+    .wrap { max-width:960px; margin:0 auto; }
+    nav { margin-bottom:18px; font-size:13.5px; }
+    nav a { color:var(--accent); font-weight:600; text-decoration:none; }
+    h1 { font-family:Georgia,serif; font-size:30px; font-weight:500; margin:0 0 8px; letter-spacing:-0.015em; }
+    .sub { color:var(--muted); margin:0 0 22px; font-size:15px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:20px; }
+    label { display:block; font-size:12.5px; font-weight:600; color:var(--muted); margin:10px 0 4px; }
+    input { width:100%; padding:9px 10px; border:1px solid #CFC9BC; border-radius:6px; font-size:14px; font-family:inherit; background:#fff; }
+    .kpis { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .kpi { background:#F5F2EB; border:1px solid var(--line); border-radius:6px; padding:12px; }
+    .kpi .k { font-size:11px; text-transform:uppercase; color:var(--muted); letter-spacing:.6px; }
+    .kpi .v { font-size:24px; font-weight:700; color:var(--ink); margin-top:4px; }
+    .verdict { margin-top:14px; padding:12px 14px; border-radius:6px; background:#E6F4EC; color:var(--ok); font-size:13.8px; font-weight:600; }
+    .cta { margin-top:22px; background:#182420; color:#F5F2EB; border-radius:8px; padding:20px 22px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    .cta p { margin:4px 0 0; color:#CFE0D9; font-size:13.5px; }
+    .cta a { background:#34D399; color:#0B1E17; padding:9px 14px; border-radius:6px; font-weight:700; font-size:13.5px; text-decoration:none; }
+    @media (max-width:780px){ .grid{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav><a href="../index.html">&larr; Back to Sawyer Digital Tools</a></nav>
+    <h1>eBay Resale &amp; Flipping Net Profit Calculator</h1>
+    <p class="sub">Calculate exact net take-home profit, ROI %, final value + promoted ad fees (computed on buyer-tax-inclusive total), and maximum sourcing price to protect a 30% net return.</p>
+    <div class="grid">
+      <div class="card">
+        <label for="sale">Expected Sale Price ($ USD)</label>
+        <input id="sale" type="number" min="0" step="1" value="320" />
+        <label for="buy">Buy / Sourcing Cost ($ USD)</label>
+        <input id="buy" type="number" min="0" step="1" value="160" />
+        <label for="ship">Outbound Shipping &amp; Supplies ($ USD)</label>
+        <input id="ship" type="number" min="0" step="0.5" value="18" />
+        <label for="btax">Buyer Sales Tax Estimate (%)</label>
+        <input id="btax" type="number" min="0" max="15" step="0.5" value="8" />
+        <label for="fee">eBay Final Value Fee Rate (%)</label>
+        <input id="fee" type="number" min="0" max="25" step="0.1" value="13.6" />
+        <label for="ads">Promoted Listing Ad Rate (%)</label>
+        <input id="ads" type="number" min="0" max="20" step="0.5" value="2" />
+      </div>
+      <div class="card">
+        <div class="kpis">
+          <div class="kpi"><div class="k">Net Take-Home Profit</div><div class="v" id="k-net">$0.00</div></div>
+          <div class="kpi"><div class="k">Total eBay + Ad Fees</div><div class="v" id="k-fee">$0.00</div></div>
+          <div class="kpi"><div class="k">Net ROI on Buy Cost</div><div class="v" id="k-roi">0.0%</div></div>
+          <div class="kpi"><div class="k">Max Buy for 30% ROI</div><div class="v" id="k-max">$0.00</div></div>
+        </div>
+        <div class="verdict" id="verdict">Adjust inputs to evaluate deal margin.</div>
+      </div>
+    </div>
+    <div class="cta">
+      <div>
+        <strong>Want unlocked Excel valuation, quant risk &amp; SaaS unit-econ models?</strong>
+        <p>Browse 20 instant-download commercial toolkits and bundles (zero subscriptions) on Sawyer Digital Tools.</p>
+      </div>
+      <a href="../index.html#products">Explore All 20 Toolkits &rarr;</a>
+    </div>
+  </div>
+  <script>
+    function recalc() {
+      const S = Math.max(0, +document.getElementById('sale').value || 0);
+      const B = Math.max(0, +document.getElementById('buy').value || 0);
+      const Sh = Math.max(0, +document.getElementById('ship').value || 0);
+      const btax = Math.max(0, +document.getElementById('btax').value || 0);
+      const feeRate = Math.max(0, +document.getElementById('fee').value || 0);
+      const adRate = Math.max(0, +document.getElementById('ads').value || 0);
+      const feeBase = S * (1 + btax / 100);
+      const ebayFee = feeBase * (feeRate / 100) + (S > 0 ? 0.40 : 0) + S * (adRate / 100);
+      const net = S - B - Sh - ebayFee;
+      const roi = B > 0 ? (net / B) * 100 : 0;
+      const maxBuy30 = Math.max(0, (S - Sh - ebayFee) / 1.30);
+      const netEl = document.getElementById('k-net');
+      netEl.textContent = (net >= 0 ? '$' : '-$') + Math.abs(net).toFixed(2);
+      netEl.style.color = net >= 0 ? '#1B5E34' : '#991B1B';
+      document.getElementById('k-fee').textContent = '$' + ebayFee.toFixed(2);
+      document.getElementById('k-roi').textContent = roi.toFixed(1) + '%';
+      document.getElementById('k-max').textContent = '$' + maxBuy30.toFixed(2);
+      const v = document.getElementById('verdict');
+      if (roi >= 30) {
+        v.style.background = '#E6F4EC'; v.style.color = '#1B5E34';
+        v.textContent = 'STRONG FLIP: Clears 30% ROI target by ' + (roi - 30).toFixed(1) + ' pts ($' + net.toFixed(2) + ' net profit).';
+      } else if (net > 0) {
+        v.style.background = '#FEF4E6'; v.style.color = '#8A4B08';
+        v.textContent = 'THIN MARGIN: Profitable ($' + net.toFixed(2) + '), but negotiate buy price down to $' + maxBuy30.toFixed(2) + ' for 30% ROI.';
+      } else {
+        v.style.background = '#FEE2E2'; v.style.color = '#991B1B';
+        v.textContent = 'PASS: Negative net margin after eBay fees and shipping.';
+      }
+    }
+    document.querySelectorAll('input').forEach(el => el.addEventListener('input', recalc));
+    recalc();
+  </script>
+</body>
+</html>
