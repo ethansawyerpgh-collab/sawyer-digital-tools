@@ -19,5 +19,5 @@ Live storefront and free interactive calculator hub built by **Ethan Sawyer** (`
 11. [Freelance Flat-Fee Project Pricer](https://ethansawyerpgh-collab.github.io/sawyer-digital-tools/tools/freelance-flat-fee-calculator.html)
 12. [3D Print Filament Cost & Margin Calculator](https://ethansawyerpgh-collab.github.io/sawyer-digital-tools/tools/3d-print-filament-cost.html)
 
-## Commercial Digital Toolkits (Polar.sh Instant Downloads)
-15 unlocked Excel workbooks, support-free 3D STL bundles, deterministic MCP servers, AI guardrails, and developer starter kits available directly on [Sawyer Digital Tools](https://ethansawyerpgh-collab.github.io/sawyer-digital-tools/).
+## Commercial Digital Toolkits & Bundles (Polar.sh Instant Downloads)
+20 live unlocked Excel workbooks, support-free 3D STL bundles, deterministic MCP servers, AI guardrails, voice/spatial/agentic starter kits, and 2 high-value bundles (`$69` Quant Pro Suite & `$79` 6-Kit AI Agent/MCP Bundle) available directly on [Sawyer Digital Tools](https://ethansawyerpgh-collab.github.io/sawyer-digital-tools/).
