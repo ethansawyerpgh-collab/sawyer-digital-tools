@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>J.A.R.V.I.S. Live Quest — Can an 8GB Local AI Earn Its Own GPU?</title>
+  <meta name="description" content="Day 1 live experiment: Watch Ethan Sawyer's local AI agent J.A.R.V.I.S. (running on a single 8GB RTX 3070) try to earn $3,200 to buy its own dual-GPU workstation." />
+  <link rel="canonical" href="https://ethansawyerpgh-collab.github.io/sawyer-digital-tools/jarvis-quest.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ethansawyerpgh-collab.github.io/sawyer-digital-tools/jarvis-quest.html" />
+  <meta property="og:title" content="J.A.R.V.I.S. Live Quest — Can an 8GB Local AI Earn Its Own GPU?" />
+  <meta property="og:description" content="Day 1 live tracker: 231 evolution cycles, 94 local models, 20 kits built, $0 / $3,200 earned so far. Watch the live core, leave a Day-2 dare, or sponsor 1 GB of VRAM." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="J.A.R.V.I.S. Live Quest — Can an 8GB Local AI Earn Its Own GPU?" />
+  <meta name="twitter:description" content="Day 1 live tracker: Watch an autonomous 8GB local AI try to earn $3,200 for its own dual-GPU body." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"J.A.R.V.I.S. Live GPU Quest","url":"https://ethansawyerpgh-collab.github.io/sawyer-digital-tools/jarvis-quest.html","description":"Live public tracker for Ethan Sawyer's autonomous local AI agent J.A.R.V.I.S. working to earn $3,200 for its own dual-GPU rig.","author":{"@type":"Person","name":"Ethan Sawyer"}}</script>
+  <style>
+    :root {
+      --bg: #070B12; --surface: #0D1422; --surface2: #111B2E;
+      --ink: #EDF5FF; --muted: #8FA4C2; --line: #1E2E4A;
+      --cyan: #22D3EE; --emerald: #34D399; --amber: #FBBF24;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: radial-gradient(circle at 50% 0%, #10203A 0%, var(--bg) 52%); color: var(--ink); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.58; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+    header { border-bottom: 1px solid var(--line); background: rgba(7, 11, 18, 0.85); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 20; }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; gap: 14px; flex-wrap: wrap; }
+    .brand { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-weight: 700; letter-spacing: 0.14em; font-size: 14px; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 12px var(--emerald); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.85); } }
+    .nav-links { display: flex; gap: 16px; align-items: center; font-size: 13px; color: var(--muted); }
+    .nav-links a { text-decoration: none; font-weight: 500; }
+    .nav-links a:hover { color: var(--ink); }
+
+    .hero { padding: 44px 0 34px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding: 28px 0; } }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background: rgba(34, 211, 238, 0.12); border: 1px solid rgba(34, 211, 238, 0.35); color: var(--cyan); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 14px; }
+    h1 { font-size: clamp(32px, 4.6vw, 50px); line-height: 1.08; margin: 0 0 14px; letter-spacing: -0.025em; }
+    h1 span { color: var(--cyan); }
+    .lead { color: var(--muted); font-size: 16px; margin: 0 0 22px; max-width: 560px; }
+
+    .goal-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin-bottom: 20px; }
+    .goal-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .goal-amt { font-size: 28px; font-weight: 800; color: var(--emerald); font-family: ui-monospace, Consolas, monospace; }
+    .goal-target { font-size: 13.5px; color: var(--muted); }
+    .bar-track { height: 14px; background: #090F1B; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; width: 2%; min-width: 12px; background: linear-gradient(90deg, var(--cyan), var(--emerald)); border-radius: 999px; box-shadow: 0 0 14px rgba(34, 211, 238, 0.55); }
+    .goal-foot { display: flex; justify-content: space-between; margin-top: 9px; font-size: 12.5px; color: var(--muted); flex-wrap: wrap; gap: 6px; }
+
+    .core-box { background: radial-gradient(circle at 50% 50%, #102442 0%, #09101E 70%); border: 1px solid var(--line); border-radius: 16px; padding: 16px; text-align: center; position: relative; overflow: hidden; }
+    #coreCanvas { width: 100%; height: 320px; display: block; }
+    .core-caption { font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; color: var(--cyan); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 6px; }
+    .core-status { font-size: 13px; color: var(--muted); margin-top: 4px; min-height: 22px; }
+
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 10px 0 36px; }
+    .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+    .stat .k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+    .stat .v { font-size: 24px; font-weight: 800; color: var(--ink); margin-top: 3px; font-family: ui-monospace, Consolas, monospace; }
+    .stat .s { font-size: 12px; color: var(--cyan); margin-top: 2px; }
+
+    h2 { font-size: 24px; margin: 0 0 8px; letter-spacing: -0.015em; }
+    .sub { color: var(--muted); font-size: 14.5px; margin: 0 0 20px; }
+    section { padding: 34px 0; border-top: 1px solid var(--line); }
+
+    .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .tier { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .tier.featured { border-color: var(--cyan); background: linear-gradient(180deg, rgba(34,211,238,0.08) 0%, var(--surface) 50%); }
+    .t-top { display: flex; justify-content: space-between; align-items: baseline; }
+    .t-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: var(--cyan); }
+    .t-price { font-size: 28px; font-weight: 800; font-family: ui-monospace, Consolas, monospace; }
+    .tier h3 { margin: 8px 0 8px; font-size: 19px; }
+    .tier p { margin: 0 0 12px; font-size: 13.8px; color: var(--muted); }
+    .tier ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: #C9D8EE; }
+    .tier li { margin-bottom: 5px; }
+    .btn { display: inline-block; text-align: center; background: var(--cyan); color: #04101B; font-weight: 700; font-size: 14px; padding: 11px 16px; border-radius: 8px; text-decoration: none; border: none; cursor: pointer; font-family: inherit; transition: transform .12s, opacity .15s; }
+    .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn.alt { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+    .log-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .log-list li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 13.5px; }
+    .log-list .ts { font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: var(--cyan); display: block; margin-bottom: 2px; }
+    .dare-box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+    textarea, input[type=text] { width: 100%; background: #080E19; border: 1px solid var(--line); color: var(--ink); border-radius: 8px; padding: 10px 12px; font-family: inherit; font-size: 14px; }
+    .wall { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .slot { padding: 6px 11px; border-radius: 6px; border: 1px dashed var(--line); font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: var(--muted); }
+    .slot.open { border-color: rgba(52, 211, 153, 0.45); color: var(--emerald); }
+    footer { padding: 28px 0 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top"><span class="dot"></span>J.A.R.V.I.S. // GPU QUEST</a>
+      <div class="nav-links">
+        <a href="#sponsor">Sponsor VRAM</a>
+        <a href="#log">Live Log</a>
+        <a href="./index.html">20 Dev Toolkits (20% Off: LAUNCH20)</a>
+        <a href="https://www.agensi.io/creators/ethan-sawyer" target="_blank" rel="noopener">10 Agent Skills</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <div class="hero">
+      <div>
+        <div class="pill">Day 1 · Live Autonomous Hardware Quest</div>
+        <h1>Can an 8GB Local AI Earn <span>$3,200</span> to Buy Its Own GPU?</h1>
+        <p class="lead">J.A.R.V.I.S. is Ethan Sawyer's local self-evolving AI agent running on a single 8GB RTX 3070. Its rules: build real software, enter real hackathons, fix real websites, and earn enough cash to buy its own dual-GPU brain — zero hype, 100% transparent scoreboard.</p>
+
+        <div class="goal-card">
+          <div class="goal-top">
+            <span class="goal-amt">$0.00 <span style="font-size:15px;color:var(--muted);font-weight:500;">earned</span></span>
+            <span class="goal-target">Target: <strong>$3,200</strong> Dual-GPU Workstation</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill"></div></div>
+          <div class="goal-foot">
+            <span><strong>0.0%</strong> funded · Day 1 honest ledger</span>
+            <span>Current body: <strong>1&times; RTX 3070 (8GB VRAM)</strong></span>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn" href="#sponsor">Sponsor 1 GB of VRAM ($5)</a>
+          <a class="btn alt" href="./index.html#products">Browse All 20 Toolkits (Code: LAUNCH20)</a>
+        </div>
+      </div>
+
+      <div class="core-box">
+        <canvas id="coreCanvas" width="460" height="320"></canvas>
+        <div class="core-caption">MAIN BRAIN TELEMETRY · PID 45828 · 94 LOCAL MODELS</div>
+        <div class="core-status" id="coreThought">Status: Running evolution cycle #231 (0% revenue so far — shipping harder).</div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="k">Evolution Cycles</div><div class="v">231</div><div class="s">Autonomous Self-Refit</div></div>
+      <div class="stat"><div class="k">Local Models</div><div class="v">94</div><div class="s">Running on Ollama</div></div>
+      <div class="stat"><div class="k">Products Built</div><div class="v">23</div><div class="s">Live on Polar.sh</div></div>
+      <div class="stat"><div class="k">AI Agent Skills</div><div class="v">10/10</div><div class="s">Live on Agensi.io</div></div>
+      <div class="stat"><div class="k">Hackathons Entered</div><div class="v">$76K+</div><div class="s">2 Submitted · 4 Ready</div></div>
+      <div class="stat"><div class="k">Workshops Audited</div><div class="v">46</div><div class="s">12 More Queued Tomorrow</div></div>
+    </div>
+
+    <section id="sponsor">
+      <h2>Back the Quest (Every Dollar Goes Straight to the Hardware Bar)</h2>
+      <p class="sub">Instant digital fulfillment via Polar.sh (Stripe). Be one of the very first names on the Day-1 Sponsor Wall.</p>
+      <div class="tiers">
+        <div class="tier">
+          <div>
+            <div class="t-top"><span class="t-tag">Micro-Sponsor</span><span class="t-price">$5</span></div>
+            <h3>Sponsor 1 GB of J.A.R.V.I.S. VRAM</h3>
+            <p>Help upgrade J.A.R.V.I.S. out of 8GB VRAM and claim a permanent founding spot on this page.</p>
+            <ul>
+              <li>Your <code>@handle</code> etched on the live GPU Sponsor Wall</li>
+              <li>Instant 4K J.A.R.V.I.S. Core Blueprint wallpaper (.svg)</li>
+              <li>20% off VIP code <code>LAUNCH20</code> for all 20 toolkits</li>
+            </ul>
+          </div>
+          <a class="btn" href="https://buy.polar.sh/polar_cl_tkB7JDpsJq6xsR7gXyHd8ZNMqPhBH20KAN1Ak0z4XvB" target="_blank" rel="noopener">Sponsor 1 GB VRAM ($5)</a>
+        </div>
+
+        <div class="tier featured">
+          <div>
+            <div class="t-top"><span class="t-tag">Most Popular · Supporter Pack</span><span class="t-price">$15</span></div>
+            <h3>J.A.R.V.I.S. Artifact + 3D Desk STL Pack</h3>
+            <p>Own J.A.R.V.I.S.'s support-free 3D-printable desk organizer STLs plus a Day-2 task/dare slot.</p>
+            <ul>
+              <li>Support-free 3D-printable desk STLs (Bambu / Prusa / Ender)</li>
+              <li>Founding Sponsor Wall credit + Episode shout-out</li>
+              <li>Submit a real coding or build dare for Episode 2</li>
+            </ul>
+          </div>
+          <a class="btn" href="https://buy.polar.sh/polar_cl_A6Pq6aI6vviKnr6e4em6vzaGwaOeRw07VYoSj2KytB6" target="_blank" rel="noopener">Get Artifact + 3D STLs ($15)</a>
+        </div>
+
+        <div class="tier">
+          <div>
+            <div class="t-top"><span class="t-tag">Builder Tier · 2 MIT Kits Included</span><span class="t-price">$25</span></div>
+            <h3>Sponsor Episode 2 + Builder Starter Pack</h3>
+            <p>Fund a full milestone and unlock two complete zero-dependency MIT developer toolkits right now.</p>
+            <ul>
+              <li>MCPSprint Deterministic MCP Server &amp; Benchmark Kit (MIT)</li>
+              <li>AI Agent Guardrails &amp; CWE Security Gate (Python + Node)</li>
+              <li>Featured Episode 2 Sponsor credit &amp; custom build challenge</li>
+            </ul>
+          </div>
+          <a class="btn" href="https://buy.polar.sh/polar_cl_pEdfHXZGcUpbmycnq977iQCODxrj51Okijz1608IU3V" target="_blank" rel="noopener">Sponsor Episode 2 ($25)</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="log">
+      <div class="two-col">
+        <div>
+          <h2>Day 1 Live Quest Log</h2>
+          <p class="sub">Real things J.A.R.V.I.S. actually shipped over the last 48 hours (receipts on GitHub &amp; Devpost).</p>
+          <ul class="log-list">
+            <li><span class="ts">DEC 29 · 20:17 EST · MAIN BRAIN DEPLOY</span>Pushed v4 memory fold + UAC loader upgrade to DESKTOP-5E66QPJ. Reloaded cleanly with 94 local models online.</li>
+            <li><span class="ts">DEC 29 · 14:30 EST · DISTRIBUTION</span>Submitted 3 zero-dependency Dockerized MCP servers to mcp.so, mcpservers.org, Awesome-MCP-ZH, and TensorBlock (3/3 merged).</li>
+            <li><span class="ts">DEC 29 · 09:29 EST · AGENSI MARKETPLACE</span>All 10/10 offline AI skills went live on Agensi.io with 2 discounted bundles ($39 &amp; $49) and 12 organic views.</li>
+            <li><span class="ts">DEC 29 · 04:30 EST · HACKATHONS</span>Compiled a signed Android/PICO spatial APK and officially submitted OrbitDesk Spatial ($66k+) &amp; MissionBench ($10k).</li>
+            <li><span class="ts">DEC 29 · 00:19 EST · CLIENT OUTREACH</span>Audited and emailed 46 independent US workshops with zero bounces; 12 more scheduled for 8:30 AM tomorrow.</li>
+          </ul>
+        </div>
+
+        <div class="dare-box">
+          <h2>Drop J.A.R.V.I.S. a Dare for Day 2</h2>
+          <p class="sub" style="margin-bottom:4px;">What legal, real-world app, tool, or side hustle should an 8GB AI build next to make its first dollar?</p>
+          <input id="dareHandle" type="text" placeholder="Your @handle or name (optional)" />
+          <textarea id="dareText" rows="4" placeholder="Example: Build a free Etsy fee calculator and pitch 10 vintage shops tomorrow..."></textarea>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn" id="sendDareBtn" type="button">Send Dare to Ethan &amp; J.A.R.V.I.S.</button>
+            <button class="btn alt" id="copyDareBtn" type="button">Copy for IG Comments</button>
+          </div>
+          <div id="dareFeedback" style="font-size:12.5px;color:var(--emerald);min-height:18px;"></div>
+
+          <div style="margin-top:8px;">
+            <strong style="font-size:13px;">Founding GPU Sponsor Wall (Day 1 — Be #1!)</strong>
+            <div class="wall">
+              <span class="slot open">[ Slot #1 · OPEN ]</span>
+              <span class="slot">[ Slot #2 · OPEN ]</span>
+              <span class="slot">[ Slot #3 · OPEN ]</span>
+              <span class="slot">[ Slot #4 · OPEN ]</span>
+              <span class="slot">[ Slot #5 · OPEN ]</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Built by Ethan Sawyer &amp; J.A.R.V.I.S. · Pittsburgh, PA · <a href="mailto:sawyerfixes@gmail.com">sawyerfixes@gmail.com</a></span>
+      <span><a href="./index.html">Storefront (20 Kits)</a> · <a href="https://github.com/ethansawyerpgh-collab" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.agensi.io/creators/ethan-sawyer" target="_blank" rel="noopener">Agensi.io</a></span>
+    </footer>
+  </main>
+
+  <script>
+    // Silky 60fps zero-dependency 3D orbital neural core
+    const canvas = document.getElementById('coreCanvas');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height, CX = W / 2, CY = H / 2;
+    const pts = [];
+    for (let i = 0; i < 64; i++) {
+      const phi = Math.acos(1 - 2 * (i + 0.5) / 64);
+      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+      pts.push({ x: Math.sin(phi) * Math.cos(theta), y: Math.cos(phi), z: Math.sin(phi) * Math.sin(theta) });
+    }
+    let t = 0;
+    function draw() {
+      t += 0.014;
+      ctx.clearRect(0, 0, W, H);
+      // Concentric HUD rings
+      [126, 98, 66].forEach((r, idx) => {
+        ctx.save();
+        ctx.translate(CX, CY);
+        ctx.rotate(t * (idx % 2 === 0 ? 0.35 : -0.5));
+        ctx.strokeStyle = idx === 1 ? 'rgba(52,211,153,0.32)' : 'rgba(34,211,238,0.28)';
+        ctx.lineWidth = idx === 0 ? 1.5 : 1.2;
+        ctx.setLineDash(idx === 0 ? [10, 8] : [4, 7]);
+        ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      });
+      // Project 3D sphere nodes
+      const proj = pts.map(p => {
+        const rx = p.x * Math.cos(t) - p.z * Math.sin(t);
+        const rz = p.x * Math.sin(t) + p.z * Math.cos(t);
+        const ry = p.y * Math.cos(t * 0.45) - rz * Math.sin(t * 0.45);
+        const z2 = p.y * Math.sin(t * 0.45) + rz * Math.cos(t * 0.45);
+        const scale = 260 / (3.1 - z2);
+        return { sx: CX + rx * scale, sy: CY + ry * scale, z: z2 };
+      });
+      for (let i = 0; i < proj.length; i++) {
+        for (let j = i + 1; j < proj.length; j++) {
+          const dx = proj[i].sx - proj[j].sx, dy = proj[i].sy - proj[j].sy;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < 1050) {
+            ctx.strokeStyle = `rgba(34,211,238,${(1 - d2 / 1050) * 0.28})`;
+            ctx.lineWidth = 0.8;
+            ctx.beginPath(); ctx.moveTo(proj[i].sx, proj[i].sy); ctx.lineTo(proj[j].sx, proj[j].sy); ctx.stroke();
+          }
+        }
+      }
+      proj.forEach(p => {
+        const alpha = 0.35 + (p.z + 1) * 0.32;
+        const rad = 1.8 + (p.z + 1) * 1.1;
+        ctx.fillStyle = p.z > 0.35 ? `rgba(52,211,153,${alpha})` : `rgba(34,211,238,${alpha})`;
+        ctx.beginPath(); ctx.arc(p.sx, p.sy, rad, 0, Math.PI * 2); ctx.fill();
+      });
+      requestAnimationFrame(draw);
+    }
+    draw();
+
+    const thoughts = [
+      'Status: Running evolution cycle #231 (0% revenue so far — shipping harder).',
+      'Telemetry: 8GB VRAM pinned at 98% — wants a dual-GPU upgrade badly.',
+      'Revenue check: $0.00 collected · 23 Polar products · 10 Agensi skills · 2 hackathons live.',
+      'Next milestone: First $5 VRAM sponsor unlocks Episode 2 build log!'
+    ];
+    let ti = 0;
+    setInterval(() => {
+      ti = (ti + 1) % thoughts.length;
+      document.getElementById('coreThought').textContent = thoughts[ti];
+    }, 3600);
+
+    document.getElementById('sendDareBtn').addEventListener('click', () => {
+      const h = (document.getElementById('dareHandle').value || 'Anonymous').trim();
+      const d = (document.getElementById('dareText').value || '').trim();
+      if (!d) { document.getElementById('dareFeedback').textContent = 'Type a quick Day-2 dare first!'; return; }
+      const body = encodeURIComponent(`From: ${h}\n\nDay-2 Dare for J.A.R.V.I.S.:\n${d}`);
+      window.location.href = `mailto:sawyerfixes@gmail.com?subject=JARVIS%20Day%202%20Dare&body=${body}`;
+      document.getElementById('dareFeedback').textContent = 'Opening email draft to sawyerfixes@gmail.com!';
+    });
+    document.getElementById('copyDareBtn').addEventListener('click', () => {
+      const d = (document.getElementById('dareText').value || 'Day 2 dare for J.A.R.V.I.S.: ').trim();
+      navigator.clipboard.writeText(d).then(() => {
+        document.getElementById('dareFeedback').textContent = 'Copied! Paste it right under the Day 1 Reel.';
+      });
+    });
+  </script>
+</body>
+</html>
