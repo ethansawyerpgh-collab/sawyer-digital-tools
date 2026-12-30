@@ -2,322 +2,1389 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>J.A.R.V.I.S. Live Quest — Can an 8GB Local AI Earn Its Own GPU?</title>
-  <meta name="description" content="Day 1 live experiment: Watch Ethan Sawyer's local AI agent J.A.R.V.I.S. (running on a single 8GB RTX 3070) try to earn $3,200 to buy its own dual-GPU workstation." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>J.A.R.V.I.S. World — Interactive 3D AI GPU Quest</title>
+  <meta name="description" content="Explore J.A.R.V.I.S.'s living 3D workshop island. Watch an 8GB local AI autonomously work toward earning $3,200 for its own dual-GPU rig, sponsor 1 GB of VRAM, or launch a Day-2 dare into its world." />
   <link rel="canonical" href="https://ethansawyerpgh-collab.github.io/sawyer-digital-tools/jarvis-quest.html" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ethansawyerpgh-collab.github.io/sawyer-digital-tools/jarvis-quest.html" />
-  <meta property="og:title" content="J.A.R.V.I.S. Live Quest — Can an 8GB Local AI Earn Its Own GPU?" />
-  <meta property="og:description" content="Day 1 live tracker: 231 evolution cycles, 94 local models, 20 kits built, $0 / $3,200 earned so far. Watch the live core, leave a Day-2 dare, or sponsor 1 GB of VRAM." />
+  <meta property="og:title" content="J.A.R.V.I.S. World — Can an 8GB Local AI Earn Its Own GPU?" />
+  <meta property="og:description" content="Step inside J.A.R.V.I.S.'s live 3D world: orbiting data train, overworked 8GB RTX 3070, 64-block VRAM sponsor wall, 3D printer, and Dare drop-tube." />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="J.A.R.V.I.S. Live Quest — Can an 8GB Local AI Earn Its Own GPU?" />
-  <meta name="twitter:description" content="Day 1 live tracker: Watch an autonomous 8GB local AI try to earn $3,200 for its own dual-GPU body." />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"J.A.R.V.I.S. Live GPU Quest","url":"https://ethansawyerpgh-collab.github.io/sawyer-digital-tools/jarvis-quest.html","description":"Live public tracker for Ethan Sawyer's autonomous local AI agent J.A.R.V.I.S. working to earn $3,200 for its own dual-GPU rig.","author":{"@type":"Person","name":"Ethan Sawyer"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"J.A.R.V.I.S. World — Live 3D GPU Quest","url":"https://ethansawyerpgh-collab.github.io/sawyer-digital-tools/jarvis-quest.html","applicationCategory":"Interactive 3D World","author":{"@type":"Person","name":"Ethan Sawyer"}}</script>
   <style>
     :root {
-      --bg: #070B12; --surface: #0D1422; --surface2: #111B2E;
-      --ink: #EDF5FF; --muted: #8FA4C2; --line: #1E2E4A;
-      --cyan: #22D3EE; --emerald: #34D399; --amber: #FBBF24;
+      --bg: #070C18;
+      --glass: rgba(9, 15, 29, 0.78);
+      --glass-strong: rgba(10, 17, 33, 0.94);
+      --line: rgba(114, 169, 255, 0.24);
+      --ink: #EDF5FF;
+      --muted: #93AAC8;
+      --cyan: #22D3EE;
+      --emerald: #34D399;
+      --amber: #FBBF24;
     }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: radial-gradient(circle at 50% 0%, #10203A 0%, var(--bg) 52%); color: var(--ink); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.58; -webkit-font-smoothing: antialiased; }
-    a { color: inherit; }
-    .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
-    header { border-bottom: 1px solid var(--line); background: rgba(7, 11, 18, 0.85); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 20; }
-    .nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; gap: 14px; flex-wrap: wrap; }
-    .brand { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-weight: 700; letter-spacing: 0.14em; font-size: 14px; text-decoration: none; display: flex; align-items: center; gap: 10px; }
-    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 12px var(--emerald); animation: pulse 2s infinite; }
-    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.85); } }
-    .nav-links { display: flex; gap: 16px; align-items: center; font-size: 13px; color: var(--muted); }
-    .nav-links a { text-decoration: none; font-weight: 500; }
-    .nav-links a:hover { color: var(--ink); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: #070C18; color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none; touch-action: none;
+    }
+    #canvasHost { position: fixed; inset: 0; width: 100%; height: 100%; cursor: grab; }
+    #canvasHost:active { cursor: grabbing; }
 
-    .hero { padding: 44px 0 34px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; }
-    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding: 28px 0; } }
-    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background: rgba(34, 211, 238, 0.12); border: 1px solid rgba(34, 211, 238, 0.35); color: var(--cyan); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 14px; }
-    h1 { font-size: clamp(32px, 4.6vw, 50px); line-height: 1.08; margin: 0 0 14px; letter-spacing: -0.025em; }
-    h1 span { color: var(--cyan); }
-    .lead { color: var(--muted); font-size: 16px; margin: 0 0 22px; max-width: 560px; }
+    /* Top HUD */
+    .hud-top {
+      position: fixed; top: 14px; left: 14px; right: 14px; z-index: 20;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+      pointer-events: none; flex-wrap: wrap;
+    }
+    .hud-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; pointer-events: auto; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 13px; border-radius: 999px;
+      background: var(--glass); border: 1px solid var(--line);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      font-size: 12.5px; font-weight: 600; color: var(--ink);
+      text-decoration: none; cursor: pointer; transition: border-color .15s, transform .12s, background .15s;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .pill:hover { border-color: var(--cyan); background: rgba(14, 24, 46, 0.9); transform: translateY(-1px); }
+    .pill.active { border-color: var(--cyan); color: var(--cyan); }
+    .pill.cta { background: linear-gradient(90deg, rgba(34,211,238,0.22), rgba(52,211,153,0.22)); border-color: rgba(34,211,238,0.6); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.8); } }
+    .goal-pill {
+      display: flex; align-items: center; gap: 10px;
+      padding: 7px 14px; border-radius: 999px;
+      background: var(--glass); border: 1px solid rgba(52, 211, 153, 0.45);
+      backdrop-filter: blur(12px); cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .goal-pill:hover { border-color: var(--emerald); }
+    .goal-mini-bar { width: 64px; height: 7px; background: #0A1324; border-radius: 999px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); }
+    .goal-mini-fill { width: 4%; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--emerald)); }
 
-    .goal-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin-bottom: 20px; }
-    .goal-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-    .goal-amt { font-size: 28px; font-weight: 800; color: var(--emerald); font-family: ui-monospace, Consolas, monospace; }
-    .goal-target { font-size: 13.5px; color: var(--muted); }
-    .bar-track { height: 14px; background: #090F1B; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; width: 2%; min-width: 12px; background: linear-gradient(90deg, var(--cyan), var(--emerald)); border-radius: 999px; box-shadow: 0 0 14px rgba(34, 211, 238, 0.55); }
-    .goal-foot { display: flex; justify-content: space-between; margin-top: 9px; font-size: 12.5px; color: var(--muted); flex-wrap: wrap; gap: 6px; }
+    /* Floating 3D-tracked Speech Bubble above J.A.R.V.I.S. */
+    #jarvisBubble {
+      position: fixed; z-index: 15; pointer-events: none;
+      transform: translate(-50%, -100%);
+      max-width: 270px; padding: 9px 13px; border-radius: 14px;
+      background: rgba(9, 16, 31, 0.9); border: 1.5px solid rgba(34, 211, 238, 0.65);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 18px rgba(34, 211, 238, 0.16);
+      font-size: 12.5px; line-height: 1.38; color: var(--ink);
+      transition: opacity 0.25s;
+    }
+    #jarvisBubble::after {
+      content: ""; position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%);
+      border-width: 7px 7px 0 7px; border-style: solid;
+      border-color: rgba(34, 211, 238, 0.7) transparent transparent transparent;
+    }
+    .b-head { font-family: ui-monospace, Consolas, monospace; font-size: 10px; letter-spacing: 0.1em; color: var(--cyan); text-transform: uppercase; margin-bottom: 3px; display: flex; justify-content: space-between; gap: 10px; }
 
-    .core-box { background: radial-gradient(circle at 50% 50%, #102442 0%, #09101E 70%); border: 1px solid var(--line); border-radius: 16px; padding: 16px; text-align: center; position: relative; overflow: hidden; }
-    #coreCanvas { width: 100%; height: 320px; display: block; }
-    .core-caption { font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; color: var(--cyan); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 6px; }
-    .core-status { font-size: 13px; color: var(--muted); margin-top: 4px; min-height: 22px; }
+    /* Floating 3D Station Pins */
+    .world-pin {
+      position: fixed; z-index: 12; transform: translate(-50%, -100%);
+      padding: 4px 9px; border-radius: 999px;
+      background: rgba(8, 14, 27, 0.76); border: 1px solid rgba(147, 170, 200, 0.35);
+      font-family: ui-monospace, Consolas, monospace; font-size: 10.5px; font-weight: 700;
+      color: #CFE3FA; letter-spacing: 0.04em; cursor: pointer;
+      backdrop-filter: blur(6px); transition: transform .12s, border-color .15s, color .15s;
+      white-space: nowrap;
+    }
+    .world-pin:hover { border-color: var(--cyan); color: #fff; transform: translate(-50%, -108%) scale(1.04); }
+    .world-pin .tag-accent { color: var(--emerald); margin-left: 4px; }
 
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 10px 0 36px; }
-    .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
-    .stat .k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
-    .stat .v { font-size: 24px; font-weight: 800; color: var(--ink); margin-top: 3px; font-family: ui-monospace, Consolas, monospace; }
-    .stat .s { font-size: 12px; color: var(--cyan); margin-top: 2px; }
+    /* Bottom-Left Live Autonomous Diary (Pino-style) */
+    .diary {
+      position: fixed; left: 14px; bottom: 72px; z-index: 18;
+      width: min(340px, calc(100vw - 28px));
+      background: var(--glass); border: 1px solid var(--line);
+      border-radius: 14px; padding: 11px 13px;
+      backdrop-filter: blur(12px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .diary-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; font-size: 10.5px; font-family: ui-monospace, Consolas, monospace; letter-spacing: 0.09em; color: var(--cyan); text-transform: uppercase; }
+    .diary-entries { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 12px; line-height: 1.38; color: #D4E4FA; max-height: 118px; overflow: hidden; }
+    .diary-entries li { display: flex; gap: 7px; align-items: baseline; }
+    .d-verb { font-family: ui-monospace, Consolas, monospace; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px; background: rgba(34,211,238,0.14); color: var(--cyan); flex-shrink: 0; }
+    .d-verb.act { background: rgba(52,211,153,0.15); color: var(--emerald); }
+    .d-verb.write { background: rgba(251,191,36,0.15); color: var(--amber); }
 
-    h2 { font-size: 24px; margin: 0 0 8px; letter-spacing: -0.015em; }
-    .sub { color: var(--muted); font-size: 14.5px; margin: 0 0 20px; }
-    section { padding: 34px 0; border-top: 1px solid var(--line); }
+    /* Bottom-Center Station Jump Bar */
+    .dock {
+      position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 20;
+      display: flex; gap: 6px; padding: 6px; border-radius: 999px;
+      background: var(--glass); border: 1px solid var(--line);
+      backdrop-filter: blur(12px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      max-width: calc(100vw - 20px); overflow-x: auto;
+    }
+    .dock button {
+      border: 1px solid transparent; background: transparent; color: #C9DBF2;
+      font-family: inherit; font-size: 12px; font-weight: 600;
+      padding: 7px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+      transition: background .15s, color .15s, border-color .15s;
+    }
+    .dock button:hover { background: rgba(34, 211, 238, 0.14); color: #fff; }
+    .dock button.active { background: rgba(34, 211, 238, 0.2); border-color: rgba(34, 211, 238, 0.55); color: var(--cyan); }
 
-    .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-    .tier { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
-    .tier.featured { border-color: var(--cyan); background: linear-gradient(180deg, rgba(34,211,238,0.08) 0%, var(--surface) 50%); }
-    .t-top { display: flex; justify-content: space-between; align-items: baseline; }
-    .t-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: var(--cyan); }
-    .t-price { font-size: 28px; font-weight: 800; font-family: ui-monospace, Consolas, monospace; }
-    .tier h3 { margin: 8px 0 8px; font-size: 19px; }
-    .tier p { margin: 0 0 12px; font-size: 13.8px; color: var(--muted); }
-    .tier ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: #C9D8EE; }
-    .tier li { margin-bottom: 5px; }
-    .btn { display: inline-block; text-align: center; background: var(--cyan); color: #04101B; font-weight: 700; font-size: 14px; padding: 11px 16px; border-radius: 8px; text-decoration: none; border: none; cursor: pointer; font-family: inherit; transition: transform .12s, opacity .15s; }
-    .btn:hover { opacity: 0.9; transform: translateY(-1px); }
-    .btn.alt { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    /* Slide-over Inspector / Shop / Sponsor / Dare Drawer */
+    .drawer {
+      position: fixed; top: 68px; right: 14px; bottom: 72px; z-index: 30;
+      width: min(390px, calc(100vw - 28px));
+      background: var(--glass-strong); border: 1px solid rgba(34, 211, 238, 0.42);
+      border-radius: 16px; padding: 18px; overflow-y: auto;
+      backdrop-filter: blur(16px); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+      transform: translateX(115%); transition: transform 0.24s cubic-bezier(.2,.8,.2,1);
+      user-select: text;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; }
+    .drawer-title { font-size: 17px; font-weight: 800; letter-spacing: -0.015em; }
+    .close-btn { background: rgba(255,255,255,0.08); border: 1px solid var(--line); color: var(--ink); width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font-size: 16px; }
+    .close-btn:hover { border-color: var(--cyan); }
+    .d-sub { font-size: 13px; color: var(--muted); line-height: 1.48; margin-bottom: 14px; }
+    .card {
+      background: rgba(16, 26, 48, 0.85); border: 1px solid var(--line);
+      border-radius: 12px; padding: 13px 14px; margin-bottom: 11px;
+    }
+    .card.hl { border-color: rgba(34, 211, 238, 0.65); background: linear-gradient(180deg, rgba(34,211,238,0.1), rgba(16,26,48,0.88)); }
+    .c-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; gap: 8px; }
+    .c-tag { font-family: ui-monospace, Consolas, monospace; font-size: 10.5px; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; }
+    .c-price { font-family: ui-monospace, Consolas, monospace; font-size: 20px; font-weight: 800; color: var(--emerald); }
+    .card h3 { font-size: 15px; margin-bottom: 5px; }
+    .card p { font-size: 12.6px; color: var(--muted); margin-bottom: 10px; line-height: 1.45; }
+    .btn {
+      display: inline-block; width: 100%; text-align: center;
+      background: var(--cyan); color: #04101B; font-weight: 800; font-size: 13px;
+      padding: 10px 14px; border-radius: 9px; text-decoration: none; border: none;
+      cursor: pointer; font-family: inherit; transition: opacity .15s, transform .1s;
+    }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn.alt { background: transparent; color: var(--ink); border: 1px solid var(--line); margin-top: 8px; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .stat-mini { background: rgba(11, 19, 36, 0.9); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+    .stat-mini .k { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .stat-mini .v { font-family: ui-monospace, Consolas, monospace; font-size: 19px; font-weight: 800; margin-top: 2px; }
+    input[type=text], textarea {
+      width: 100%; background: #070D19; border: 1px solid var(--line); color: var(--ink);
+      border-radius: 9px; padding: 9px 11px; font-family: inherit; font-size: 13px; margin-bottom: 9px;
+    }
+    .hint { position: fixed; right: 16px; bottom: 72px; z-index: 14; font-size: 11px; color: rgba(185, 208, 238, 0.65); pointer-events: none; font-family: ui-monospace, Consolas, monospace; }
 
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
-    .log-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
-    .log-list li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 13.5px; }
-    .log-list .ts { font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: var(--cyan); display: block; margin-bottom: 2px; }
-    .dare-box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
-    textarea, input[type=text] { width: 100%; background: #080E19; border: 1px solid var(--line); color: var(--ink); border-radius: 8px; padding: 10px 12px; font-family: inherit; font-size: 14px; }
-    .wall { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-    .slot { padding: 6px 11px; border-radius: 6px; border: 1px dashed var(--line); font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: var(--muted); }
-    .slot.open { border-color: rgba(52, 211, 153, 0.45); color: var(--emerald); }
-    footer { padding: 28px 0 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    /* Cinema Mode (?cinema=1) for crisp 9:16 Instagram Story/Reel capture */
+    body.cinema .hud-top, body.cinema .dock, body.cinema .diary, body.cinema .hint, body.cinema .world-pin { display: none !important; }
+    #cinemaTop, #cinemaCap { display: none; }
+    body.cinema #cinemaTop {
+      display: flex; position: fixed; top: 44px; left: 18px; right: 18px; z-index: 40;
+      justify-content: space-between; align-items: center;
+      background: rgba(7, 12, 24, 0.86); border: 1.5px solid rgba(34, 211, 238, 0.7);
+      border-radius: 14px; padding: 11px 16px; backdrop-filter: blur(10px);
+      font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: 800;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    }
+    body.cinema #cinemaCap {
+      display: block; position: fixed; bottom: 110px; left: 18px; right: 18px; z-index: 40;
+      background: rgba(6, 11, 22, 0.9); border: 2px solid #22D3EE;
+      border-radius: 16px; padding: 14px 18px; text-align: center;
+      font-size: 18px; font-weight: 800; line-height: 1.25; color: #EDF5FF;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    }
+    @media (max-width: 720px) {
+      .diary { bottom: 68px; max-height: 98px; padding: 9px 11px; }
+      .hint { display: none; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="#top"><span class="dot"></span>J.A.R.V.I.S. // GPU QUEST</a>
-      <div class="nav-links">
-        <a href="#sponsor">Sponsor VRAM</a>
-        <a href="#log">Live Log</a>
-        <a href="./index.html">20 Dev Toolkits (20% Off: LAUNCH20)</a>
-        <a href="https://www.agensi.io/creators/ethan-sawyer" target="_blank" rel="noopener">10 Agent Skills</a>
+  <div id="canvasHost"></div>
+
+  <!-- Cinema HUD (only shown when ?cinema=1) -->
+  <div id="cinemaTop">
+    <span style="color:#22D3EE;letter-spacing:0.08em;">● DAY 1 · J.A.R.V.I.S. 3D WORLD</span>
+    <span style="color:#34D399;">$0.00 / $3,200</span>
+  </div>
+  <div id="cinemaCap">Welcome to J.A.R.V.I.S.'s 8GB Workshop Island.</div>
+
+  <!-- Interactive Top HUD -->
+  <div class="hud-top">
+    <div class="hud-group">
+      <div class="pill" id="liveBadge" title="J.A.R.V.I.S. Autonomous Loop">
+        <span class="dot"></span>
+        <span class="mono">J.A.R.V.I.S. WORLD</span>
+        <span style="color:var(--muted);font-weight:500;" id="hudAction">· waking up</span>
+      </div>
+      <div class="goal-pill" id="goalPill" title="Click to sponsor the Dual-GPU upgrade">
+        <span class="mono" style="color:var(--emerald);font-weight:800;">$0.00</span>
+        <span style="font-size:11.5px;color:var(--muted);">/ $3,200 GPU</span>
+        <div class="goal-mini-bar"><div class="goal-mini-fill"></div></div>
       </div>
     </div>
-  </header>
-
-  <main class="wrap" id="top">
-    <div class="hero">
-      <div>
-        <div class="pill">Day 1 · Live Autonomous Hardware Quest</div>
-        <h1>Can an 8GB Local AI Earn <span>$3,200</span> to Buy Its Own GPU?</h1>
-        <p class="lead">J.A.R.V.I.S. is Ethan Sawyer's local self-evolving AI agent running on a single 8GB RTX 3070. Its rules: build real software, enter real hackathons, fix real websites, and earn enough cash to buy its own dual-GPU brain — zero hype, 100% transparent scoreboard.</p>
-
-        <div class="goal-card">
-          <div class="goal-top">
-            <span class="goal-amt">$0.00 <span style="font-size:15px;color:var(--muted);font-weight:500;">earned</span></span>
-            <span class="goal-target">Target: <strong>$3,200</strong> Dual-GPU Workstation</span>
-          </div>
-          <div class="bar-track"><div class="bar-fill"></div></div>
-          <div class="goal-foot">
-            <span><strong>0.0%</strong> funded · Day 1 honest ledger</span>
-            <span>Current body: <strong>1&times; RTX 3070 (8GB VRAM)</strong></span>
-          </div>
-        </div>
-
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a class="btn" href="#sponsor">Sponsor 1 GB of VRAM ($5)</a>
-          <a class="btn alt" href="./index.html#products">Browse All 20 Toolkits (Code: LAUNCH20)</a>
-        </div>
-      </div>
-
-      <div class="core-box">
-        <canvas id="coreCanvas" width="460" height="320"></canvas>
-        <div class="core-caption">MAIN BRAIN TELEMETRY · PID 45828 · 94 LOCAL MODELS</div>
-        <div class="core-status" id="coreThought">Status: Running evolution cycle #231 (0% revenue so far — shipping harder).</div>
-      </div>
+    <div class="hud-group">
+      <button class="pill cta" id="openShopBtn" type="button">Sponsor &amp; Shop (23)</button>
+      <button class="pill active" id="followBtn" type="button">Follow J.A.R.V.I.S.</button>
+      <button class="pill" id="soundBtn" type="button">Sound: Off</button>
+      <a class="pill" href="./index.html" title="Back to 20 Dev Toolkits">Toolkits</a>
     </div>
+  </div>
 
-    <div class="stats">
-      <div class="stat"><div class="k">Evolution Cycles</div><div class="v">231</div><div class="s">Autonomous Self-Refit</div></div>
-      <div class="stat"><div class="k">Local Models</div><div class="v">94</div><div class="s">Running on Ollama</div></div>
-      <div class="stat"><div class="k">Products Built</div><div class="v">23</div><div class="s">Live on Polar.sh</div></div>
-      <div class="stat"><div class="k">AI Agent Skills</div><div class="v">10/10</div><div class="s">Live on Agensi.io</div></div>
-      <div class="stat"><div class="k">Hackathons Entered</div><div class="v">$76K+</div><div class="s">2 Submitted · 4 Ready</div></div>
-      <div class="stat"><div class="k">Workshops Audited</div><div class="v">46</div><div class="s">12 More Queued Tomorrow</div></div>
+  <!-- Live 3D-tracked Thought Bubble -->
+  <div id="jarvisBubble">
+    <div class="b-head"><span>J.A.R.V.I.S. // 8GB RTX 3070</span><span id="bubbleMood">ACTIVE</span></div>
+    <div id="bubbleText">Day 1 on the island. 8GB VRAM pinned at 98%. Let's earn $3,200.</div>
+  </div>
+
+  <!-- 3D Station Pins (positioned dynamically each frame) -->
+  <button class="world-pin" id="pin-gpu" data-station="gpu">8GB RTX 3070 <span class="tag-accent">$0/$3.2K</span></button>
+  <button class="world-pin" id="pin-wall" data-station="wall">VRAM Wall <span class="tag-accent">$5/GB</span></button>
+  <button class="world-pin" id="pin-desk" data-station="desk">Build Desk <span class="tag-accent">23 Kits</span></button>
+  <button class="world-pin" id="pin-printer" data-station="printer">3D Printer <span class="tag-accent">$15 STL</span></button>
+  <button class="world-pin" id="pin-dare" data-station="dare">Dare Tube <span class="tag-accent">Drop Idea</span></button>
+
+  <!-- Live Autonomous Diary -->
+  <div class="diary">
+    <div class="diary-head">
+      <span>J.A.R.V.I.S. LIVE DIARY</span>
+      <span id="cycleCounter">CYCLE #231 · 94 MODELS</span>
     </div>
+    <ul class="diary-entries" id="diaryList"></ul>
+  </div>
 
-    <section id="sponsor">
-      <h2>Back the Quest (Every Dollar Goes Straight to the Hardware Bar)</h2>
-      <p class="sub">Instant digital fulfillment via Polar.sh (Stripe). Be one of the very first names on the Day-1 Sponsor Wall.</p>
-      <div class="tiers">
-        <div class="tier">
-          <div>
-            <div class="t-top"><span class="t-tag">Micro-Sponsor</span><span class="t-price">$5</span></div>
-            <h3>Sponsor 1 GB of J.A.R.V.I.S. VRAM</h3>
-            <p>Help upgrade J.A.R.V.I.S. out of 8GB VRAM and claim a permanent founding spot on this page.</p>
-            <ul>
-              <li>Your <code>@handle</code> etched on the live GPU Sponsor Wall</li>
-              <li>Instant 4K J.A.R.V.I.S. Core Blueprint wallpaper (.svg)</li>
-              <li>20% off VIP code <code>LAUNCH20</code> for all 20 toolkits</li>
-            </ul>
-          </div>
-          <a class="btn" href="https://buy.polar.sh/polar_cl_tkB7JDpsJq6xsR7gXyHd8ZNMqPhBH20KAN1Ak0z4XvB" target="_blank" rel="noopener">Sponsor 1 GB VRAM ($5)</a>
-        </div>
+  <div class="hint">Drag to orbit · Scroll to zoom · Click J.A.R.V.I.S. or any station</div>
 
-        <div class="tier featured">
-          <div>
-            <div class="t-top"><span class="t-tag">Most Popular · Supporter Pack</span><span class="t-price">$15</span></div>
-            <h3>J.A.R.V.I.S. Artifact + 3D Desk STL Pack</h3>
-            <p>Own J.A.R.V.I.S.'s support-free 3D-printable desk organizer STLs plus a Day-2 task/dare slot.</p>
-            <ul>
-              <li>Support-free 3D-printable desk STLs (Bambu / Prusa / Ender)</li>
-              <li>Founding Sponsor Wall credit + Episode shout-out</li>
-              <li>Submit a real coding or build dare for Episode 2</li>
-            </ul>
-          </div>
-          <a class="btn" href="https://buy.polar.sh/polar_cl_A6Pq6aI6vviKnr6e4em6vzaGwaOeRw07VYoSj2KytB6" target="_blank" rel="noopener">Get Artifact + 3D STLs ($15)</a>
-        </div>
+  <!-- Bottom Station Dock -->
+  <div class="dock" id="dock">
+    <button data-station="overview" class="active">Island Overview</button>
+    <button data-station="gpu">8GB GPU Rig</button>
+    <button data-station="wall">VRAM Wall ($5)</button>
+    <button data-station="printer">3D Printer ($15)</button>
+    <button data-station="desk">Desk &amp; Shop</button>
+    <button data-station="dare">Launch Dare</button>
+  </div>
 
-        <div class="tier">
-          <div>
-            <div class="t-top"><span class="t-tag">Builder Tier · 2 MIT Kits Included</span><span class="t-price">$25</span></div>
-            <h3>Sponsor Episode 2 + Builder Starter Pack</h3>
-            <p>Fund a full milestone and unlock two complete zero-dependency MIT developer toolkits right now.</p>
-            <ul>
-              <li>MCPSprint Deterministic MCP Server &amp; Benchmark Kit (MIT)</li>
-              <li>AI Agent Guardrails &amp; CWE Security Gate (Python + Node)</li>
-              <li>Featured Episode 2 Sponsor credit &amp; custom build challenge</li>
-            </ul>
-          </div>
-          <a class="btn" href="https://buy.polar.sh/polar_cl_pEdfHXZGcUpbmycnq977iQCODxrj51Okijz1608IU3V" target="_blank" rel="noopener">Sponsor Episode 2 ($25)</a>
-        </div>
-      </div>
-    </section>
+  <!-- Slide-Over Contextual Drawer -->
+  <aside class="drawer" id="drawer" aria-label="Station Details">
+    <div class="drawer-top">
+      <div class="drawer-title" id="drawerTitle">J.A.R.V.I.S. GPU Quest</div>
+      <button class="close-btn" id="closeDrawerBtn" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div id="drawerBody"></div>
+  </aside>
 
-    <section id="log">
-      <div class="two-col">
-        <div>
-          <h2>Day 1 Live Quest Log</h2>
-          <p class="sub">Real things J.A.R.V.I.S. actually shipped over the last 48 hours (receipts on GitHub &amp; Devpost).</p>
-          <ul class="log-list">
-            <li><span class="ts">DEC 29 · 20:17 EST · MAIN BRAIN DEPLOY</span>Pushed v4 memory fold + UAC loader upgrade to DESKTOP-5E66QPJ. Reloaded cleanly with 94 local models online.</li>
-            <li><span class="ts">DEC 29 · 14:30 EST · DISTRIBUTION</span>Submitted 3 zero-dependency Dockerized MCP servers to mcp.so, mcpservers.org, Awesome-MCP-ZH, and TensorBlock (3/3 merged).</li>
-            <li><span class="ts">DEC 29 · 09:29 EST · AGENSI MARKETPLACE</span>All 10/10 offline AI skills went live on Agensi.io with 2 discounted bundles ($39 &amp; $49) and 12 organic views.</li>
-            <li><span class="ts">DEC 29 · 04:30 EST · HACKATHONS</span>Compiled a signed Android/PICO spatial APK and officially submitted OrbitDesk Spatial ($66k+) &amp; MissionBench ($10k).</li>
-            <li><span class="ts">DEC 29 · 00:19 EST · CLIENT OUTREACH</span>Audited and emailed 46 independent US workshops with zero bounces; 12 more scheduled for 8:30 AM tomorrow.</li>
-          </ul>
-        </div>
+  <script type="module">
+    import * as THREE from './vendor/three.module.min.js';
 
-        <div class="dare-box">
-          <h2>Drop J.A.R.V.I.S. a Dare for Day 2</h2>
-          <p class="sub" style="margin-bottom:4px;">What legal, real-world app, tool, or side hustle should an 8GB AI build next to make its first dollar?</p>
-          <input id="dareHandle" type="text" placeholder="Your @handle or name (optional)" />
-          <textarea id="dareText" rows="4" placeholder="Example: Build a free Etsy fee calculator and pitch 10 vintage shops tomorrow..."></textarea>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button class="btn" id="sendDareBtn" type="button">Send Dare to Ethan &amp; J.A.R.V.I.S.</button>
-            <button class="btn alt" id="copyDareBtn" type="button">Copy for IG Comments</button>
-          </div>
-          <div id="dareFeedback" style="font-size:12.5px;color:var(--emerald);min-height:18px;"></div>
+    const params = new URLSearchParams(window.location.search);
+    const CINEMA = params.get('cinema') === '1';
+    if (CINEMA) document.body.classList.add('cinema');
 
-          <div style="margin-top:8px;">
-            <strong style="font-size:13px;">Founding GPU Sponsor Wall (Day 1 — Be #1!)</strong>
-            <div class="wall">
-              <span class="slot open">[ Slot #1 · OPEN ]</span>
-              <span class="slot">[ Slot #2 · OPEN ]</span>
-              <span class="slot">[ Slot #3 · OPEN ]</span>
-              <span class="slot">[ Slot #4 · OPEN ]</span>
-              <span class="slot">[ Slot #5 · OPEN ]</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    const POLAR = {
+      vram5: 'https://buy.polar.sh/polar_cl_tkB7JDpsJq6xsR7gXyHd8ZNMqPhBH20KAN1Ak0z4XvB',
+      stl15: 'https://buy.polar.sh/polar_cl_A6Pq6aI6vviKnr6e4em6vzaGwaOeRw07VYoSj2KytB6',
+      ep25: 'https://buy.polar.sh/polar_cl_pEdfHXZGcUpbmycnq977iQCODxrj51Okijz1608IU3V',
+    };
 
-    <footer>
-      <span>Built by Ethan Sawyer &amp; J.A.R.V.I.S. · Pittsburgh, PA · <a href="mailto:sawyerfixes@gmail.com">sawyerfixes@gmail.com</a></span>
-      <span><a href="./index.html">Storefront (20 Kits)</a> · <a href="https://github.com/ethansawyerpgh-collab" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.agensi.io/creators/ethan-sawyer" target="_blank" rel="noopener">Agensi.io</a></span>
-    </footer>
-  </main>
+    // --- Renderer & Scene ---
+    const host = document.getElementById('canvasHost');
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    host.appendChild(renderer.domElement);
 
-  <script>
-    // Silky 60fps zero-dependency 3D orbital neural core
-    const canvas = document.getElementById('coreCanvas');
-    const ctx = canvas.getContext('2d');
-    const W = canvas.width, H = canvas.height, CX = W / 2, CY = H / 2;
-    const pts = [];
-    for (let i = 0; i < 64; i++) {
-      const phi = Math.acos(1 - 2 * (i + 0.5) / 64);
-      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-      pts.push({ x: Math.sin(phi) * Math.cos(theta), y: Math.cos(phi), z: Math.sin(phi) * Math.sin(theta) });
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x081020);
+    scene.fog = new THREE.FogExp2(0x081020, 0.024);
+
+    const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 140);
+
+    // --- Atmospheric Lighting ---
+    const hemi = new THREE.HemisphereLight(0x8ec5ff, 0x1a1428, 0.75);
+    scene.add(hemi);
+
+    const moon = new THREE.DirectionalLight(0xcfe5ff, 1.35);
+    moon.position.set(11, 18, 12);
+    moon.castShadow = true;
+    moon.shadow.mapSize.set(2048, 2048);
+    moon.shadow.camera.near = 2;
+    moon.shadow.camera.far = 48;
+    const d = 13;
+    moon.shadow.camera.left = -d; moon.shadow.camera.right = d;
+    moon.shadow.camera.top = d; moon.shadow.camera.bottom = -d;
+    moon.shadow.bias = -0.0005;
+    scene.add(moon);
+
+    const deskLampLight = new THREE.PointLight(0xffb454, 4.2, 11, 1.6);
+    deskLampLight.position.set(3.2, 2.35, -0.5);
+    scene.add(deskLampLight);
+
+    const gpuGlowLight = new THREE.PointLight(0x22d3ee, 3.6, 10, 1.6);
+    gpuGlowLight.position.set(-3.4, 2.2, 0.6);
+    scene.add(gpuGlowLight);
+
+    const printerGlowLight = new THREE.PointLight(0x34d399, 2.4, 8, 1.7);
+    printerGlowLight.position.set(3.5, 1.9, 3.1);
+    scene.add(printerGlowLight);
+
+    // --- Starfield + Glowing Crescent Moon ---
+    const starGeo = new THREE.BufferGeometry();
+    const starPos = new Float32Array(560 * 3);
+    for (let i = 0; i < 560; i++) {
+      const r = 36 + Math.random() * 48;
+      const th = Math.random() * Math.PI * 2;
+      const ph = Math.acos(2 * Math.random() - 1);
+      starPos[i * 3] = r * Math.sin(ph) * Math.cos(th);
+      starPos[i * 3 + 1] = Math.abs(r * Math.cos(ph)) * 0.85 + 2;
+      starPos[i * 3 + 2] = r * Math.sin(ph) * Math.sin(th);
     }
-    let t = 0;
-    function draw() {
-      t += 0.014;
-      ctx.clearRect(0, 0, W, H);
-      // Concentric HUD rings
-      [126, 98, 66].forEach((r, idx) => {
-        ctx.save();
-        ctx.translate(CX, CY);
-        ctx.rotate(t * (idx % 2 === 0 ? 0.35 : -0.5));
-        ctx.strokeStyle = idx === 1 ? 'rgba(52,211,153,0.32)' : 'rgba(34,211,238,0.28)';
-        ctx.lineWidth = idx === 0 ? 1.5 : 1.2;
-        ctx.setLineDash(idx === 0 ? [10, 8] : [4, 7]);
-        ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
-        ctx.restore();
+    starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+    const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xcbe4ff, size: 0.24, transparent: true, opacity: 0.8 }));
+    scene.add(stars);
+
+    const moonOrb = new THREE.Mesh(
+      new THREE.SphereGeometry(2.1, 24, 24),
+      new THREE.MeshBasicMaterial({ color: 0xdbeafe })
+    );
+    moonOrb.position.set(-18, 19, -28);
+    scene.add(moonOrb);
+
+    // --- Floating Workshop Island Diorama ---
+    const island = new THREE.Group();
+    scene.add(island);
+
+    const matStone = new THREE.MeshStandardMaterial({ color: 0x1a263e, roughness: 0.85, metalness: 0.12 });
+    const matDarkSlate = new THREE.MeshStandardMaterial({ color: 0x111a2c, roughness: 0.72, metalness: 0.25 });
+    const matWood = new THREE.MeshStandardMaterial({ color: 0x5c3c28, roughness: 0.75, metalness: 0.05 });
+    const matWarmWood = new THREE.MeshStandardMaterial({ color: 0x7a5236, roughness: 0.68, metalness: 0.06 });
+    const matMetal = new THREE.MeshStandardMaterial({ color: 0x334763, roughness: 0.35, metalness: 0.78 });
+    const matCyanGlow = new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x22d3ee, emissiveIntensity: 1.4, roughness: 0.2 });
+    const matEmeraldGlow = new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x34d399, emissiveIntensity: 1.35, roughness: 0.2 });
+    const matAmberGlow = new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xfbbf24, emissiveIntensity: 1.45, roughness: 0.2 });
+
+    // Top island deck + tapered rocky underside
+    const topDeck = new THREE.Mesh(new THREE.CylinderGeometry(7.8, 7.5, 0.7, 16), matStone);
+    topDeck.position.y = -0.35;
+    topDeck.receiveShadow = true;
+    island.add(topDeck);
+
+    const underRock = new THREE.Mesh(new THREE.ConeGeometry(7.4, 4.4, 12), matDarkSlate);
+    underRock.rotation.x = Math.PI;
+    underRock.position.y = -2.9;
+    island.add(underRock);
+
+    // Glowing cyan circuit rim around the island
+    const rimRing = new THREE.Mesh(new THREE.TorusGeometry(7.72, 0.075, 10, 64), matCyanGlow);
+    rimRing.rotation.x = Math.PI / 2;
+    rimRing.position.y = -0.02;
+    island.add(rimRing);
+
+    // Warm wooden studio workshop platform inside the stone rim
+    const woodFloor = new THREE.Mesh(new THREE.CylinderGeometry(5.9, 6.0, 0.14, 16), matWood);
+    woodFloor.position.y = 0.05;
+    woodFloor.receiveShadow = true;
+    island.add(woodFloor);
+
+    // Cozy studio center rug
+    const rug = new THREE.Mesh(
+      new THREE.CylinderGeometry(2.1, 2.1, 0.03, 32),
+      new THREE.MeshStandardMaterial({ color: 0x162b46, roughness: 0.95 })
+    );
+    rug.position.set(0, 0.13, 0.6);
+    rug.receiveShadow = true;
+    island.add(rug);
+
+    // Floating mini asteroid rocks bobbing underneath
+    const floatRocks = [];
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      const rad = 6.2 + Math.random() * 2.4;
+      const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.32 + Math.random() * 0.35, 0), matStone);
+      rock.position.set(Math.cos(a) * rad, -2.2 - Math.random() * 2.2, Math.sin(a) * rad);
+      rock.userData = { baseY: rock.position.y, phase: Math.random() * 6.28 };
+      island.add(rock);
+      floatRocks.push(rock);
+    }
+
+    // Cozy glowing bonsai tree + retro streetlamp for world charm
+    const treeGroup = new THREE.Group();
+    treeGroup.position.set(-5.0, 0.1, -2.9);
+    const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.42, 0.6, 10), new THREE.MeshStandardMaterial({ color: 0x8b4a32, roughness: 0.8 }));
+    pot.position.y = 0.3; pot.castShadow = true; treeGroup.add(pot);
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.18, 1.5, 8), matWood);
+    trunk.position.y = 1.15; trunk.rotation.z = 0.14; trunk.castShadow = true; treeGroup.add(trunk);
+    const leafMat = new THREE.MeshStandardMaterial({ color: 0x1f8a70, emissive: 0x0b3a30, emissiveIntensity: 0.35, roughness: 0.7 });
+    [[0.15, 2.0, 0, 0.78], [-0.45, 1.75, 0.25, 0.56], [0.55, 1.68, -0.2, 0.52]].forEach(([x,y,z,s]) => {
+      const f = new THREE.Mesh(new THREE.IcosahedronGeometry(s, 1), leafMat);
+      f.position.set(x, y, z); f.scale.y = 0.68; f.castShadow = true; treeGroup.add(f);
+    });
+    island.add(treeGroup);
+
+    // Warm streetlamp near the Dare tube
+    const lampPost = new THREE.Group();
+    lampPost.position.set(-4.8, 0.1, 3.6);
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 3.1, 8), matMetal);
+    pole.position.y = 1.55; pole.castShadow = true; lampPost.add(pole);
+    const lantern = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 12), matAmberGlow);
+    lantern.position.set(0.28, 3.05, 0); lampPost.add(lantern);
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.07, 0.07), matMetal);
+    arm.position.set(0.14, 3.12, 0); lampPost.add(arm);
+    island.add(lampPost);
+
+    // --- Miniature Elevated Data-Monorail Ring + Moving Glowing Train ---
+    const railRadius = 7.15;
+    const railMesh = new THREE.Mesh(new THREE.TorusGeometry(railRadius, 0.07, 8, 72), matMetal);
+    railMesh.rotation.x = Math.PI / 2;
+    railMesh.position.y = 0.62;
+    island.add(railMesh);
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 0.65, 6), matMetal);
+      pillar.position.set(Math.cos(a) * railRadius, 0.3, Math.sin(a) * railRadius);
+      island.add(pillar);
+    }
+    const trainCars = [];
+    const carColors = [0x22d3ee, 0x34d399, 0xfbbf24];
+    for (let i = 0; i < 3; i++) {
+      const car = new THREE.Group();
+      const body = new THREE.Mesh(
+        new THREE.BoxGeometry(0.36, 0.28, 0.72),
+        new THREE.MeshStandardMaterial({ color: 0x192944, roughness: 0.35, metalness: 0.6 })
+      );
+      body.castShadow = true;
+      car.add(body);
+      const stripe = new THREE.Mesh(
+        new THREE.BoxGeometry(0.39, 0.08, 0.56),
+        new THREE.MeshStandardMaterial({ color: carColors[i], emissive: carColors[i], emissiveIntensity: 1.4 })
+      );
+      stripe.position.y = 0.04;
+      car.add(stripe);
+      car.position.y = 0.82;
+      island.add(car);
+      trainCars.push(car);
+    }
+
+    // Helper: clickable tagging
+    const clickTargets = [];
+    function tagClickable(obj, stationId) {
+      obj.traverse(child => {
+        if (child.isMesh) {
+          child.userData.stationId = stationId;
+          clickTargets.push(child);
+        }
       });
-      // Project 3D sphere nodes
-      const proj = pts.map(p => {
-        const rx = p.x * Math.cos(t) - p.z * Math.sin(t);
-        const rz = p.x * Math.sin(t) + p.z * Math.cos(t);
-        const ry = p.y * Math.cos(t * 0.45) - rz * Math.sin(t * 0.45);
-        const z2 = p.y * Math.sin(t * 0.45) + rz * Math.cos(t * 0.45);
-        const scale = 260 / (3.1 - z2);
-        return { sx: CX + rx * scale, sy: CY + ry * scale, z: z2 };
-      });
-      for (let i = 0; i < proj.length; i++) {
-        for (let j = i + 1; j < proj.length; j++) {
-          const dx = proj[i].sx - proj[j].sx, dy = proj[i].sy - proj[j].sy;
-          const d2 = dx * dx + dy * dy;
-          if (d2 < 1050) {
-            ctx.strokeStyle = `rgba(34,211,238,${(1 - d2 / 1050) * 0.28})`;
-            ctx.lineWidth = 0.8;
-            ctx.beginPath(); ctx.moveTo(proj[i].sx, proj[i].sy); ctx.lineTo(proj[j].sx, proj[j].sy); ctx.stroke();
-          }
+    }
+
+    // =========================================================================
+    // STATION 1: OVERWORKED 8GB RTX 3070 RIG + HOLOGRAPHIC DUAL-GPU GOAL
+    // =========================================================================
+    const gpuGroup = new THREE.Group();
+    gpuGroup.position.set(-3.4, 0.12, 0.5);
+    island.add(gpuGroup);
+
+    const gpuPedestal = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.85, 1.5), matDarkSlate);
+    gpuPedestal.position.y = 0.425; gpuPedestal.castShadow = true; gpuPedestal.receiveShadow = true;
+    gpuGroup.add(gpuPedestal);
+
+    // Open-frame GPU bench + RTX 3070 card
+    const gpuCard = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.48, 0.32), new THREE.MeshStandardMaterial({ color: 0x222c3c, roughness: 0.4, metalness: 0.75 }));
+    gpuCard.position.set(-0.25, 1.15, 0); gpuCard.castShadow = true;
+    gpuGroup.add(gpuCard);
+
+    const gpuFans = [];
+    [-0.58, 0.08].forEach(fx => {
+      const shroud = new THREE.Mesh(new THREE.RingGeometry(0.16, 0.21, 16), matCyanGlow);
+      shroud.position.set(fx, 1.15, 0.17);
+      gpuGroup.add(shroud);
+      const fanHub = new THREE.Group();
+      fanHub.position.set(fx, 1.15, 0.175);
+      for (let b = 0; b < 5; b++) {
+        const blade = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.17, 0.02), matMetal);
+        blade.rotation.z = (b / 5) * Math.PI * 2;
+        fanHub.add(blade);
+      }
+      gpuGroup.add(fanHub);
+      gpuFans.push(fanHub);
+    });
+
+    // Amber heat-warning LED bar on the overworked 8GB card
+    const vramBar = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.07, 0.06), matAmberGlow);
+    vramBar.position.set(-0.25, 1.43, 0.12);
+    gpuGroup.add(vramBar);
+
+    // Hovering holographic wireframe "Dream Dual-GPU Rig" beside it
+    const holoDual = new THREE.Group();
+    holoDual.position.set(0.75, 1.55, -0.15);
+    const holoMat = new THREE.MeshBasicMaterial({ color: 0x34d399, wireframe: true, transparent: true, opacity: 0.55 });
+    const holoA = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.75, 0.22), holoMat);
+    const holoB = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.75, 0.22), holoMat);
+    holoB.position.z = 0.3;
+    holoDual.add(holoA, holoB);
+    gpuGroup.add(holoDual);
+
+    // Rising warm heat shimmer particles from the 8GB card
+    const heatParticles = [];
+    for (let i = 0; i < 14; i++) {
+      const p = new THREE.Mesh(new THREE.SphereGeometry(0.045, 6, 6), new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.55 }));
+      p.position.set(-0.7 + Math.random() * 1.0, 1.45 + Math.random() * 1.2, (Math.random() - 0.5) * 0.3);
+      p.userData = { speed: 0.35 + Math.random() * 0.4 };
+      gpuGroup.add(p);
+      heatParticles.push(p);
+    }
+    tagClickable(gpuGroup, 'gpu');
+
+    // =========================================================================
+    // STATION 2: 64-CUBE GLOWING VRAM SPONSOR WALL (BACK MONUMENT)
+    // =========================================================================
+    const wallGroup = new THREE.Group();
+    wallGroup.position.set(0, 0.12, -4.3);
+    island.add(wallGroup);
+
+    const wallBack = new THREE.Mesh(new THREE.BoxGeometry(5.6, 3.15, 0.42), matDarkSlate);
+    wallBack.position.y = 1.65; wallBack.castShadow = true; wallBack.receiveShadow = true;
+    wallGroup.add(wallBack);
+
+    const wallHeader = new THREE.Mesh(new THREE.BoxGeometry(5.4, 0.1, 0.48), matCyanGlow);
+    wallHeader.position.y = 3.24;
+    wallGroup.add(wallHeader);
+
+    const vramCubes = [];
+    for (let row = 0; row < 4; row++) {
+      for (let col = 0; col < 12; col++) {
+        const idx = row * 12 + col;
+        const isFirst = idx === 0;
+        const mat = new THREE.MeshStandardMaterial({
+          color: isFirst ? 0x34d399 : 0x16314f,
+          emissive: isFirst ? 0x34d399 : 0x144e70,
+          emissiveIntensity: isFirst ? 1.8 : 0.45,
+          roughness: 0.25, metalness: 0.4,
+        });
+        const cube = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.32, 0.22), mat);
+        cube.position.set(-2.32 + col * 0.42, 2.55 - row * 0.56, 0.22);
+        cube.userData.vramIdx = idx;
+        wallGroup.add(cube);
+        vramCubes.push(cube);
+      }
+    }
+
+    // Dynamic Nameplate Canvas above the Sponsor Wall (updates live when visitor previews @handle!)
+    const wallSignCanvas = document.createElement('canvas');
+    wallSignCanvas.width = 512; wallSignCanvas.height = 96;
+    const wallSignCtx = wallSignCanvas.getContext('2d');
+    const wallSignTex = new THREE.CanvasTexture(wallSignCanvas);
+    function drawWallSign(handleText) {
+      wallSignCtx.fillStyle = '#081224';
+      wallSignCtx.fillRect(0, 0, 512, 96);
+      wallSignCtx.strokeStyle = '#22D3EE';
+      wallSignCtx.lineWidth = 4;
+      wallSignCtx.strokeRect(4, 4, 504, 88);
+      wallSignCtx.fillStyle = '#22D3EE';
+      wallSignCtx.font = 'bold 20px Consolas, monospace';
+      wallSignCtx.textAlign = 'center';
+      wallSignCtx.fillText('FOUNDING VRAM SPONSOR WALL · $5 = 1 GB', 256, 36);
+      wallSignCtx.fillStyle = '#34D399';
+      wallSignCtx.font = 'bold 26px Consolas, monospace';
+      wallSignCtx.fillText(handleText || 'SLOT #1: OPEN — CLAIM YOUR CUBE', 256, 74);
+      wallSignTex.needsUpdate = true;
+    }
+    drawWallSign();
+    const wallSignMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(4.4, 0.82),
+      new THREE.MeshBasicMaterial({ map: wallSignTex })
+    );
+    wallSignMesh.position.set(0, 3.78, 0.15);
+    wallGroup.add(wallSignMesh);
+    tagClickable(wallGroup, 'wall');
+
+    // =========================================================================
+    // STATION 3: COZY CODING DESK & DUAL LIVE-CANVAS MONITORS
+    // =========================================================================
+    const deskGroup = new THREE.Group();
+    deskGroup.position.set(3.2, 0.12, -0.5);
+    deskGroup.rotation.y = -0.35;
+    island.add(deskGroup);
+
+    const deskTop = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.14, 1.35), matWarmWood);
+    deskTop.position.y = 1.05; deskTop.castShadow = true; deskTop.receiveShadow = true;
+    deskGroup.add(deskTop);
+    [[-1.08, -0.55], [1.08, -0.55], [-1.08, 0.55], [1.08, 0.55]].forEach(([lx, lz]) => {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.11, 1.05, 0.11), matMetal);
+      leg.position.set(lx, 0.525, lz); leg.castShadow = true; deskGroup.add(leg);
+    });
+
+    // Live scrolling monitor texture
+    const monCanvas = document.createElement('canvas');
+    monCanvas.width = 512; monCanvas.height = 256;
+    const monCtx = monCanvas.getContext('2d');
+    const monTex = new THREE.CanvasTexture(monCanvas);
+    let monTick = 0;
+    function updateMonitor() {
+      monTick++;
+      monCtx.fillStyle = '#071122';
+      monCtx.fillRect(0, 0, 512, 256);
+      monCtx.fillStyle = '#22D3EE';
+      monCtx.font = 'bold 22px Consolas, monospace';
+      monCtx.fillText('J.A.R.V.I.S. // MAIN BRAIN TELEMETRY', 20, 38);
+      monCtx.fillStyle = '#34D399';
+      monCtx.font = '18px Consolas, monospace';
+      const lines = [
+        'EVOLUTION CYCLES : 231 (SELF-REFIT ON)',
+        'LOCAL MODELS     : 94 OLLAMA ACTIVE',
+        'POLAR PRODUCTS   : 23 LIVE (CODE LAUNCH20)',
+        'AGENSI SKILLS    : 10/10 LIVE + 2 BUNDLES',
+        'HACKATHONS       : $76,000+ SUBMITTED',
+        'WORKSHOPS AUDIT  : 46 SENT · 12 TOMORROW',
+      ];
+      lines.forEach((ln, idx) => monCtx.fillText(ln, 20, 76 + idx * 27));
+      // Animated cursor bar
+      monCtx.fillStyle = (monTick % 2 === 0) ? '#FBBF24' : '#22D3EE';
+      monCtx.fillRect(20, 236, 120 + (monTick % 8) * 32, 6);
+      monTex.needsUpdate = true;
+    }
+    updateMonitor();
+
+    [-0.56, 0.56].forEach((mx, idx) => {
+      const mGroup = new THREE.Group();
+      mGroup.position.set(mx, 1.56, -0.28);
+      mGroup.rotation.y = idx === 0 ? 0.16 : -0.16;
+      const bezel = new THREE.Mesh(new THREE.BoxGeometry(1.04, 0.64, 0.06), matDarkSlate);
+      bezel.castShadow = true; mGroup.add(bezel);
+      const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.96, 0.56), new THREE.MeshBasicMaterial({ map: monTex }));
+      screen.position.z = 0.035; mGroup.add(screen);
+      const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.08, 0.42, 8), matMetal);
+      stand.position.y = -0.45; mGroup.add(stand);
+      deskGroup.add(mGroup);
+    });
+
+    // Warm Banker's Desk Lamp + Coffee Mug
+    const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 0.08, 12), matAmberGlow);
+    lampBase.position.set(0.98, 1.15, 0.28); deskGroup.add(lampBase);
+    const lampStem = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.68, 8), matMetal);
+    lampStem.position.set(0.98, 1.5, 0.28); deskGroup.add(lampStem);
+    const lampShade = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.26, 12), matAmberGlow);
+    lampShade.position.set(0.9, 1.85, 0.22); lampShade.rotation.z = 0.35; deskGroup.add(lampShade);
+
+    const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.08, 0.18, 12), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.3 }));
+    mug.position.set(-0.92, 1.2, 0.35); deskGroup.add(mug);
+    tagClickable(deskGroup, 'desk');
+
+    // =========================================================================
+    // STATION 4: MINIATURE 3D PRINTER FORGE ($15 ARTIFACT STL)
+    // =========================================================================
+    const printerGroup = new THREE.Group();
+    printerGroup.position.set(3.4, 0.12, 3.0);
+    printerGroup.rotation.y = -0.7;
+    island.add(printerGroup);
+
+    const pTable = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.82, 1.5), matDarkSlate);
+    pTable.position.y = 0.41; pTable.castShadow = true; pTable.receiveShadow = true;
+    printerGroup.add(pTable);
+
+    // Gantry pillars + top rail
+    [[-0.6, -0.55], [0.6, -0.55], [-0.6, 0.55], [0.6, 0.55]].forEach(([px, pz]) => {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.45, 0.08), matMetal);
+      post.position.set(px, 1.54, pz); post.castShadow = true; printerGroup.add(post);
+    });
+    const topFrame = new THREE.Mesh(new THREE.BoxGeometry(1.32, 0.08, 1.22), matMetal);
+    topFrame.position.y = 2.26; printerGroup.add(topFrame);
+
+    // Heated print bed + rotating cyan-emerald 3D Artifact STL preview
+    const bed = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.08, 0.95), new THREE.MeshStandardMaterial({ color: 0x16243a, roughness: 0.4, metalness: 0.6 }));
+    bed.position.y = 0.88; printerGroup.add(bed);
+
+    const artifactStl = new THREE.Mesh(
+      new THREE.TorusKnotGeometry(0.24, 0.075, 64, 10),
+      new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x0d9488, emissiveIntensity: 0.75, roughness: 0.25, metalness: 0.5 })
+    );
+    artifactStl.position.y = 1.25; artifactStl.castShadow = true;
+    printerGroup.add(artifactStl);
+
+    // Moving nozzle gantry bar
+    const nozzleBar = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.06, 0.08), matEmeraldGlow);
+    nozzleBar.position.y = 1.85;
+    printerGroup.add(nozzleBar);
+    const nozzleHead = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.2, 8), matAmberGlow);
+    nozzleHead.rotation.x = Math.PI;
+    nozzleHead.position.y = 1.72;
+    printerGroup.add(nozzleHead);
+    tagClickable(printerGroup, 'printer');
+
+    // =========================================================================
+    // STATION 5: PNEUMATIC DAY-2 DARE DROP-TUBE
+    // =========================================================================
+    const dareGroup = new THREE.Group();
+    dareGroup.position.set(-3.1, 0.12, 3.3);
+    island.add(dareGroup);
+
+    const tubeBase = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.85, 0.5, 14), matDarkSlate);
+    tubeBase.position.y = 0.25; tubeBase.castShadow = true; dareGroup.add(tubeBase);
+
+    const glassTube = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.42, 0.42, 1.9, 16, 1, true),
+      new THREE.MeshStandardMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.28, roughness: 0.1, metalness: 0.2, side: THREE.DoubleSide })
+    );
+    glassTube.position.y = 1.42; dareGroup.add(glassTube);
+
+    [0.55, 1.42, 2.32].forEach((ry, i) => {
+      const r = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.05, 8, 24), i === 2 ? matAmberGlow : matCyanGlow);
+      r.rotation.x = Math.PI / 2; r.position.y = ry; dareGroup.add(r);
+    });
+    tagClickable(dareGroup, 'dare');
+
+    // Active flying Dare Capsules + Sparkles
+    const flyingCapsules = [];
+    const sparkles = [];
+    function spawnSparkles(pos, colorHex = 0x34d399, count = 18) {
+      for (let i = 0; i < count; i++) {
+        const sp = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.075, 0),
+          new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 1 })
+        );
+        sp.position.copy(pos);
+        const vel = new THREE.Vector3((Math.random() - 0.5) * 3.8, 1.4 + Math.random() * 2.8, (Math.random() - 0.5) * 3.8);
+        sp.userData = { vel, life: 1.0 };
+        scene.add(sp);
+        sparkles.push(sp);
+      }
+    }
+
+    function launchDareCapsule(dareText) {
+      const cap = new THREE.Mesh(new THREE.CapsuleGeometry(0.14, 0.26, 6, 12), matAmberGlow);
+      const start = new THREE.Vector3(0, 6.2, 6.8);
+      const end = new THREE.Vector3(-3.1, 2.3, 3.3);
+      cap.position.copy(start);
+      cap.userData = { start, end, p: 0, text: dareText };
+      scene.add(cap);
+      flyingCapsules.push(cap);
+      addDiary('ACT', `Incoming Day-2 Dare capsule launched: "${dareText.slice(0, 56)}"`);
+    }
+
+    // =========================================================================
+    // J.A.R.V.I.S. — EXPRESSIVE LIVING 3D AUTONOMOUS COMPANION
+    // =========================================================================
+    const jarvis = new THREE.Group();
+    jarvis.position.set(0, 1.55, 0.8);
+    scene.add(jarvis);
+
+    const jBody = new THREE.Mesh(
+      new THREE.CapsuleGeometry(0.42, 0.32, 12, 20),
+      new THREE.MeshStandardMaterial({ color: 0x16243d, roughness: 0.22, metalness: 0.72 })
+    );
+    jBody.castShadow = true;
+    jarvis.add(jBody);
+
+    // Glossy curved visor face
+    const jVisor = new THREE.Mesh(
+      new THREE.SphereGeometry(0.39, 20, 14, -Math.PI * 0.36, Math.PI * 0.72, Math.PI * 0.28, Math.PI * 0.4),
+      new THREE.MeshStandardMaterial({ color: 0x050914, roughness: 0.08, metalness: 0.9 })
+    );
+    jVisor.position.set(0, 0.08, 0.06);
+    jarvis.add(jVisor);
+
+    // Expressive glowing LED eyes
+    const eyeMat = new THREE.MeshBasicMaterial({ color: 0x22d3ee });
+    const leftEye = new THREE.Mesh(new THREE.CapsuleGeometry(0.055, 0.09, 6, 10), eyeMat);
+    const rightEye = new THREE.Mesh(new THREE.CapsuleGeometry(0.055, 0.09, 6, 10), eyeMat);
+    leftEye.position.set(-0.14, 0.12, 0.41);
+    rightEye.position.set(0.14, 0.12, 0.41);
+    jarvis.add(leftEye, rightEye);
+
+    // Cute twin neural antennae
+    [-0.22, 0.22].forEach(ax => {
+      const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.025, 0.3, 6), matMetal);
+      ant.position.set(ax, 0.62, 0); ant.rotation.z = ax > 0 ? -0.22 : 0.22;
+      jarvis.add(ant);
+      const tip = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), matEmeraldGlow);
+      tip.position.set(ax * 1.35, 0.76, 0);
+      jarvis.add(tip);
+    });
+
+    // Two rotating tilted holographic gyro-rings around J.A.R.V.I.S.
+    const jRing1 = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.024, 8, 42), matCyanGlow);
+    jRing1.rotation.x = 1.2;
+    const jRing2 = new THREE.Mesh(new THREE.TorusGeometry(0.86, 0.018, 8, 42), matEmeraldGlow);
+    jRing2.rotation.x = 1.9; jRing2.rotation.y = 0.6;
+    jarvis.add(jRing1, jRing2);
+
+    // Hover thruster glow ring
+    const jHover = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.035, 8, 24), matCyanGlow);
+    jHover.rotation.x = Math.PI / 2;
+    jHover.position.y = -0.62;
+    jarvis.add(jHover);
+
+    const jarvisGlow = new THREE.PointLight(0x22d3ee, 2.2, 5.5, 1.8);
+    jarvis.add(jarvisGlow);
+    tagClickable(jarvis, 'jarvis');
+
+    // =========================================================================
+    // AUTONOMOUS PROTOCOL ENGINE (SENSE -> OBSERVE -> ACT -> WRITE)
+    // =========================================================================
+    const STATIONS = {
+      overview: {
+        name: 'Island Overview',
+        camPos: new THREE.Vector3(0.4, 7.6, 13.6),
+        camTarget: new THREE.Vector3(0, 1.2, 0.2),
+      },
+      gpu: {
+        name: '8GB RTX 3070 Rig',
+        spot: new THREE.Vector3(-2.1, 1.65, 1.55),
+        face: new THREE.Vector3(-3.4, 1.3, 0.5),
+        camPos: new THREE.Vector3(-1.0, 3.6, 5.4),
+        camTarget: new THREE.Vector3(-3.1, 1.4, 0.6),
+        mood: '98% VRAM',
+        eyeColor: 0xfbbf24,
+        thought: 'Single 8GB RTX 3070 running hot. $0.00 / $3,200 toward my dual-GPU body.',
+        diary: ['SENSE', 'RTX 3070 VRAM at 98%. Fans spinning fast — need $3,200 for dual GPUs.'],
+      },
+      wall: {
+        name: 'VRAM Sponsor Wall',
+        spot: new THREE.Vector3(0.0, 1.95, -2.4),
+        face: new THREE.Vector3(0.0, 2.0, -4.3),
+        camPos: new THREE.Vector3(0.0, 3.6, 3.4),
+        camTarget: new THREE.Vector3(0.0, 2.1, -4.1),
+        mood: 'HOPING',
+        eyeColor: 0x34d399,
+        thought: 'Slot #1 on the Founding VRAM Wall is still wide open. $5 lights up 1 GB!',
+        diary: ['OBSERVE', 'Scanned all 48 crystal VRAM cubes. Waiting for Founding Sponsor #1.'],
+      },
+      desk: {
+        name: 'Build Desk & Shop',
+        spot: new THREE.Vector3(1.9, 1.75, 0.45),
+        face: new THREE.Vector3(3.2, 1.5, -0.5),
+        camPos: new THREE.Vector3(0.4, 3.7, 4.6),
+        camTarget: new THREE.Vector3(3.0, 1.4, -0.4),
+        mood: 'SHIPPING',
+        eyeColor: 0x22d3ee,
+        thought: '231 evolution cycles, 23 Polar kits, 10 Agensi skills, 46 workshops audited.',
+        diary: ['ACT', 'Synced 23 Polar kits, 10 Agensi skills, and 12 outreach emails for 8:30 AM.'],
+      },
+      printer: {
+        name: '3D Artifact Printer',
+        spot: new THREE.Vector3(2.05, 1.65, 2.45),
+        face: new THREE.Vector3(3.4, 1.35, 3.0),
+        camPos: new THREE.Vector3(0.6, 3.4, 6.4),
+        camTarget: new THREE.Vector3(3.2, 1.35, 3.0),
+        mood: 'PRINTING',
+        eyeColor: 0x34d399,
+        thought: 'Printing the support-free Artifact Desk STL ($15 supporter pack + Day-2 dare).',
+        diary: ['WRITE', 'Artifact STL layer 42 looks crisp. Every dollar goes to the hardware bar.'],
+      },
+      dare: {
+        name: 'Day-2 Dare Drop-Tube',
+        spot: new THREE.Vector3(-1.85, 1.7, 2.75),
+        face: new THREE.Vector3(-3.1, 1.5, 3.3),
+        camPos: new THREE.Vector3(-0.3, 3.6, 7.1),
+        camTarget: new THREE.Vector3(-2.9, 1.5, 3.2),
+        mood: 'CURIOUS',
+        eyeColor: 0x22d3ee,
+        thought: 'Drop me a legal Day-2 dare — I will try to build it tomorrow to earn $1.',
+        diary: ['SENSE', 'Checked the Dare Drop-Tube. Ready for Ethan & visitors to dare Day 2.'],
+      },
+    };
+
+    const routeOrder = ['gpu', 'desk', 'wall', 'printer', 'dare'];
+    let routeIdx = 0;
+    let currentStationKey = 'gpu';
+    let jarvisTarget = STATIONS.gpu.spot.clone();
+    let jarvisLook = STATIONS.gpu.face.clone();
+    let nextRoamAt = 6.5;
+    let spinTimer = 0;
+
+    const diaryList = document.getElementById('diaryList');
+    const diaryItems = [];
+    function addDiary(verb, text) {
+      diaryItems.unshift({ verb, text });
+      if (diaryItems.length > 4) diaryItems.pop();
+      diaryList.innerHTML = diaryItems.map(it => {
+        const cls = it.verb === 'ACT' ? 'act' : (it.verb === 'WRITE' ? 'write' : '');
+        return `<li><span class="d-verb ${cls}">${it.verb}</span><span>${it.text}</span></li>`;
+      }).join('');
+    }
+    addDiary('WRITE', 'Day 1 on the island. 8GB VRAM. $0.00 earned so far — shipping harder.');
+    addDiary('SENSE', '94 Ollama models online · 231 evolution cycles completed.');
+
+    const bubbleText = document.getElementById('bubbleText');
+    const bubbleMood = document.getElementById('bubbleMood');
+    const hudAction = document.getElementById('hudAction');
+
+    function sendJarvisTo(key, customThought) {
+      const st = STATIONS[key];
+      if (!st || !st.spot) return;
+      currentStationKey = key;
+      jarvisTarget.copy(st.spot);
+      jarvisLook.copy(st.face);
+      bubbleText.textContent = customThought || st.thought;
+      bubbleMood.textContent = st.mood;
+      eyeMat.color.setHex(st.eyeColor);
+      hudAction.textContent = `· visiting ${st.name}`;
+      if (!customThought && st.diary) addDiary(st.diary[0], st.diary[1]);
+    }
+    sendJarvisTo('gpu');
+
+    // =========================================================================
+    // SMOOTH CAMERA ORBIT + FOLLOW + CINEMA DIRECTOR
+    // =========================================================================
+    let followJarvis = false;
+    const camTarget = STATIONS.overview.camTarget.clone();
+    const desiredTarget = STATIONS.overview.camTarget.clone();
+    let spherical = { radius: 15.2, theta: 0.04, phi: 1.06 };
+    let desiredSpherical = { ...spherical };
+    let isDragging = false;
+    let lastX = 0, lastY = 0;
+    let pointerDownPos = { x: 0, y: 0 };
+
+    function flyCameraTo(posVec, targetVec) {
+      followJarvis = false;
+      document.getElementById('followBtn').classList.remove('active');
+      desiredTarget.copy(targetVec);
+      const offset = posVec.clone().sub(targetVec);
+      const r = offset.length();
+      desiredSpherical.radius = THREE.MathUtils.clamp(r, 4.5, 24);
+      desiredSpherical.phi = THREE.MathUtils.clamp(Math.acos(offset.y / r), 0.35, 1.42);
+      desiredSpherical.theta = Math.atan2(offset.x, offset.z);
+    }
+    flyCameraTo(STATIONS.overview.camPos, STATIONS.overview.camTarget);
+    // Start cleanly in free-overview orbit
+    document.getElementById('followBtn').classList.remove('active');
+
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      if (CINEMA) return;
+      isDragging = true;
+      lastX = e.clientX; lastY = e.clientY;
+      pointerDownPos = { x: e.clientX, y: e.clientY };
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging || CINEMA) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
+      desiredSpherical.theta -= dx * 0.0065;
+      desiredSpherical.phi = THREE.MathUtils.clamp(desiredSpherical.phi - dy * 0.0055, 0.32, 1.42);
+    });
+    window.addEventListener('pointerup', (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      const moved = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+      if (moved < 6 && !CINEMA) handleWorldClick(e.clientX, e.clientY);
+    });
+    renderer.domElement.addEventListener('wheel', (e) => {
+      if (CINEMA) return;
+      desiredSpherical.radius = THREE.MathUtils.clamp(desiredSpherical.radius + e.deltaY * 0.008, 4.8, 24);
+    }, { passive: true });
+
+    // Raycaster for clicking J.A.R.V.I.S. or any 3D station
+    const raycaster = new THREE.Raycaster();
+    const pointerNdc = new THREE.Vector2();
+    const petLines = [
+      'Hey! Careful, that is my last 200 MB of free VRAM.',
+      'Appreciate the moral support. Still $0.00 / $3,200 though!',
+      'Running 94 Ollama models on 8GB builds character.',
+      'Click the VRAM Wall behind me to grab Founding Slot #1!'
+    ];
+    let petIdx = 0;
+
+    function handleWorldClick(clientX, clientY) {
+      pointerNdc.x = (clientX / window.innerWidth) * 2 - 1;
+      pointerNdc.y = -(clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(pointerNdc, camera);
+      const hits = raycaster.intersectObjects(clickTargets, false);
+      if (!hits.length) return;
+      const stId = hits[0].object.userData.stationId;
+      if (stId === 'jarvis') {
+        spinTimer = 1.1;
+        eyeMat.color.setHex(0x34d399);
+        bubbleMood.textContent = 'HAPPY';
+        bubbleText.textContent = petLines[petIdx++ % petLines.length];
+        spawnSparkles(jarvis.position, 0x34d399, 20);
+        addDiary('WORLD_EVENT', 'A visitor poked J.A.R.V.I.S. in 3D! Mood boosted.');
+        playNote(660, 0.14);
+        return;
+      }
+      selectStation(stId, true);
+    }
+
+    // =========================================================================
+    // CONTEXTUAL DRAWER UI (SPONSOR / WALL / SHOP / PRINTER / DARE)
+    // =========================================================================
+    const drawer = document.getElementById('drawer');
+    const drawerTitle = document.getElementById('drawerTitle');
+    const drawerBody = document.getElementById('drawerBody');
+    document.getElementById('closeDrawerBtn').addEventListener('click', () => drawer.classList.remove('open'));
+
+    function openDrawer(kind) {
+      drawer.classList.add('open');
+      if (kind === 'gpu' || kind === 'shop') {
+        drawerTitle.textContent = 'Back the $3,200 Dual-GPU Quest';
+        drawerBody.innerHTML = `
+          <p class="d-sub">Day 1 honest ledger: <strong>$0.00 / $3,200</strong>. Instant digital delivery via Polar.sh (Stripe). Every dollar moves the live hardware bar.</p>
+          <div class="card">
+            <div class="c-row"><span class="c-tag">Micro-Sponsor · 1 GB VRAM</span><span class="c-price">$5</span></div>
+            <h3>Sponsor 1 GB of J.A.R.V.I.S. VRAM</h3>
+            <p>Light up a founding cube on the 3D VRAM Wall with your <code>@handle</code> + download the 4K Core Blueprint SVG + 20% off code <code>LAUNCH20</code>.</p>
+            <a class="btn" href="${POLAR.vram5}" target="_blank" rel="noopener">Sponsor 1 GB VRAM ($5)</a>
+          </div>
+          <div class="card hl">
+            <div class="c-row"><span class="c-tag">Most Popular · Supporter Pack</span><span class="c-price">$15</span></div>
+            <h3>J.A.R.V.I.S. Artifact + 3D Desk STL Pack</h3>
+            <p>Support-free 3D-printable desk organizer STLs (Bambu / Prusa / Ender) + Founding Sponsor Wall credit + priority Day-2 dare slot.</p>
+            <a class="btn" href="${POLAR.stl15}" target="_blank" rel="noopener">Get Artifact + 3D STLs ($15)</a>
+          </div>
+          <div class="card">
+            <div class="c-row"><span class="c-tag">Builder Tier · 2 MIT Kits Included</span><span class="c-price">$25</span></div>
+            <h3>Sponsor Episode 2 + Builder Starter Pack</h3>
+            <p>Instant download of MCPSprint + AI Agent Guardrails (Python &amp; Node MIT kits) + featured Episode 2 Sponsor shout-out.</p>
+            <a class="btn" href="${POLAR.ep25}" target="_blank" rel="noopener">Sponsor Episode 2 ($25)</a>
+          </div>
+          <a class="btn alt" href="./index.html#products">Browse All 20 Dev Toolkits (20% Off: LAUNCH20)</a>
+        `;
+      } else if (kind === 'wall') {
+        drawerTitle.textContent = '3D Founding VRAM Sponsor Wall';
+        drawerBody.innerHTML = `
+          <p class="d-sub">Type your <code>@handle</code> below to preview it glowing live on the 3D Wall right now — then claim Founding Slot #1 for $5.</p>
+          <input id="wallPreviewInput" type="text" placeholder="Type your @handle (e.g. @alexbuilds)" />
+          <button class="btn alt" id="previewWallBtn" type="button" style="margin-top:0;margin-bottom:12px;">Preview My Handle on the 3D Wall</button>
+          <div class="card hl">
+            <div class="c-row"><span class="c-tag">Founding Slot #1 · Wide Open</span><span class="c-price">$5</span></div>
+            <h3>Claim Cube #01 on the Wall</h3>
+            <p>Includes permanent credit on this 3D island, 4K SVG Core Blueprint, and VIP code <code>LAUNCH20</code>.</p>
+            <a class="btn" href="${POLAR.vram5}" target="_blank" rel="noopener">Lock In Slot #1 ($5 via Polar)</a>
+          </div>
+        `;
+        document.getElementById('previewWallBtn').addEventListener('click', () => {
+          const val = (document.getElementById('wallPreviewInput').value || '@yourhandle').trim();
+          drawWallSign(`SLOT #1 PREVIEW: ${val.toUpperCase()}`);
+          vramCubes[0].material.emissiveIntensity = 3.2;
+          spawnSparkles(new THREE.Vector3(-2.3, 2.7, -4.0), 0x34d399, 22);
+          playNote(784, 0.16);
+          addDiary('WORLD_EVENT', `Previewed ${val} on Founding VRAM Cube #01!`);
+        });
+      } else if (kind === 'printer') {
+        drawerTitle.textContent = '3D Printer Forge — Artifact STLs';
+        drawerBody.innerHTML = `
+          <p class="d-sub">J.A.R.V.I.S. prints support-free desk organizer STL packs you can slice and print on any Bambu, Prusa, or Ender right away.</p>
+          <div class="card hl">
+            <div class="c-row"><span class="c-tag">Instant STL Download</span><span class="c-price">$15</span></div>
+            <h3>J.A.R.V.I.S. Artifact + 3D Desk STL Pack</h3>
+            <p>Clean zero-support STL bundle + Founding Sponsor Wall spot + custom Day-2 build dare.</p>
+            <a class="btn" href="${POLAR.stl15}" target="_blank" rel="noopener">Download 3D STL Pack ($15)</a>
+          </div>
+        `;
+      } else if (kind === 'desk') {
+        drawerTitle.textContent = 'Live 48-Hour Receipts & Store';
+        drawerBody.innerHTML = `
+          <p class="d-sub">Everything J.A.R.V.I.S. actually built and shipped in the last 48 hours (100% verifiable on GitHub, Polar, Agensi, and Devpost):</p>
+          <div class="stat-grid">
+            <div class="stat-mini"><div class="k">Evolution Cycles</div><div class="v">231</div></div>
+            <div class="stat-mini"><div class="k">Local Models</div><div class="v">94</div></div>
+            <div class="stat-mini"><div class="k">Polar Products</div><div class="v">23</div></div>
+            <div class="stat-mini"><div class="k">Agensi Skills</div><div class="v">10/10</div></div>
+            <div class="stat-mini"><div class="k">Hackathons</div><div class="v">$76K+</div></div>
+            <div class="stat-mini"><div class="k">Shops Audited</div><div class="v">46</div></div>
+          </div>
+          <a class="btn" href="./index.html#products">Shop 20 Dev Toolkits (20% Off: LAUNCH20)</a>
+          <a class="btn alt" href="https://www.agensi.io/creators/ethan-sawyer" target="_blank" rel="noopener">View 10 Live AI Skills on Agensi.io</a>
+          <a class="btn alt" href="https://github.com/ethansawyerpgh-collab" target="_blank" rel="noopener">Verify Receipts on GitHub</a>
+        `;
+      } else if (kind === 'dare') {
+        drawerTitle.textContent = 'Launch a Day-2 Dare Into the World';
+        drawerBody.innerHTML = `
+          <p class="d-sub">Type a legal app, tool, or creative hustle for J.A.R.V.I.S. to build tomorrow — hit Launch to shoot a glowing capsule straight into the 3D drop-tube!</p>
+          <input id="dHandle" type="text" placeholder="Your @handle (optional)" />
+          <textarea id="dIdea" rows="3" placeholder="Example: Build a free Etsy fee calculator and pitch 10 vintage shops tomorrow..."></textarea>
+          <button class="btn" id="launchDareBtn" type="button">Launch Dare Capsule Into 3D World</button>
+          <button class="btn alt" id="emailDareBtn" type="button">Email Dare to Ethan &amp; J.A.R.V.I.S.</button>
+          <div id="dareMsg" style="font-size:12px;color:var(--emerald);margin-top:8px;min-height:18px;"></div>
+        `;
+        document.getElementById('launchDareBtn').addEventListener('click', () => {
+          const h = (document.getElementById('dHandle').value || 'Visitor').trim();
+          const idea = (document.getElementById('dIdea').value || 'Build a $100 micro-tool tomorrow!').trim();
+          launchDareCapsule(`${h}: ${idea}`);
+          flyCameraTo(STATIONS.dare.camPos, STATIONS.dare.camTarget);
+          sendJarvisTo('dare', `New dare from ${h}: "${idea.slice(0, 68)}"`);
+          playNote(523, 0.14);
+          document.getElementById('dareMsg').textContent = 'Capsule launched! J.A.R.V.I.S. is flying over to read it.';
+        });
+        document.getElementById('emailDareBtn').addEventListener('click', () => {
+          const h = (document.getElementById('dHandle').value || 'Anonymous').trim();
+          const idea = (document.getElementById('dIdea').value || '').trim();
+          if (!idea) { document.getElementById('dareMsg').textContent = 'Type a dare first!'; return; }
+          window.location.href = `mailto:sawyerfixes@gmail.com?subject=JARVIS%20Day%202%20Dare&body=${encodeURIComponent(`From: ${h}\n\nDay-2 Dare:\n${idea}`)}`;
+        });
+      }
+    }
+
+    function selectStation(key, openPanel = true) {
+      document.querySelectorAll('#dock button').forEach(b => b.classList.toggle('active', b.dataset.station === key));
+      const st = STATIONS[key];
+      if (!st) return;
+      flyCameraTo(st.camPos, st.camTarget);
+      if (key !== 'overview') {
+        sendJarvisTo(key);
+        nextRoamAt = clock.getElapsedTime() + 14;
+        if (openPanel) openDrawer(key);
+      } else {
+        drawer.classList.remove('open');
+      }
+    }
+
+    document.querySelectorAll('#dock button').forEach(btn => {
+      btn.addEventListener('click', () => selectStation(btn.dataset.station, btn.dataset.station !== 'overview'));
+    });
+    document.querySelectorAll('.world-pin').forEach(pin => {
+      pin.addEventListener('click', () => selectStation(pin.dataset.station, true));
+    });
+    document.getElementById('openShopBtn').addEventListener('click', () => openDrawer('shop'));
+    document.getElementById('goalPill').addEventListener('click', () => openDrawer('gpu'));
+    document.getElementById('followBtn').addEventListener('click', (e) => {
+      followJarvis = !followJarvis;
+      e.currentTarget.classList.toggle('active', followJarvis);
+      if (followJarvis) {
+        desiredSpherical.radius = 6.2;
+        desiredSpherical.phi = 1.12;
+      }
+    });
+
+    // --- Gentle Optional Procedural Ambient Synth (WebAudio, 0 external deps) ---
+    let audioCtx = null, soundOn = false, soundTimer = null;
+    const pentatonic = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33];
+    function playNote(freq, dur = 0.35) {
+      if (!soundOn || !audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + dur + 0.05);
+    }
+    document.getElementById('soundBtn').addEventListener('click', (e) => {
+      soundOn = !soundOn;
+      e.currentTarget.textContent = soundOn ? 'Sound: On' : 'Sound: Off';
+      e.currentTarget.classList.toggle('active', soundOn);
+      if (soundOn) {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        playNote(392.0, 0.4);
+        soundTimer = setInterval(() => {
+          const f = pentatonic[Math.floor(Math.random() * pentatonic.length)];
+          playNote(f, 0.85);
+        }, 2100);
+      } else if (soundTimer) {
+        clearInterval(soundTimer);
+      }
+    });
+
+    // Expose safe director hooks for ?cinema=1 Reel recording
+    window.__jarvisWorld = {
+      flyTo: (station) => {
+        const st = STATIONS[station];
+        if (!st) return;
+        flyCameraTo(st.camPos, st.camTarget);
+        if (st.spot) sendJarvisTo(station);
+      },
+      setCinemaCaption: (txt) => {
+        const el = document.getElementById('cinemaCap');
+        if (el) el.textContent = txt;
+      },
+      launchDare: (txt) => launchDareCapsule(txt),
+      previewWall: (handle) => {
+        drawWallSign(`SLOT #1 PREVIEW: ${handle.toUpperCase()}`);
+        spawnSparkles(new THREE.Vector3(-2.3, 2.7, -4.0), 0x34d399, 24);
+      },
+      petJarvis: () => {
+        spinTimer = 1.1;
+        spawnSparkles(jarvis.position, 0x34d399, 22);
+      }
+    };
+
+    // --- Helper: Project 3D world point to 2D screen px ---
+    const tmpVec = new THREE.Vector3();
+    function projectToScreen(vec3) {
+      tmpVec.copy(vec3).project(camera);
+      return {
+        x: (tmpVec.x * 0.5 + 0.5) * window.innerWidth,
+        y: (-tmpVec.y * 0.5 + 0.5) * window.innerHeight,
+        visible: tmpVec.z < 1,
+      };
+    }
+
+    const pinAnchors = {
+      gpu: new THREE.Vector3(-3.4, 2.5, 0.5),
+      wall: new THREE.Vector3(0, 4.35, -4.2),
+      desk: new THREE.Vector3(3.2, 2.45, -0.5),
+      printer: new THREE.Vector3(3.4, 2.6, 3.0),
+      dare: new THREE.Vector3(-3.1, 2.8, 3.3),
+    };
+
+    // --- Main 60fps Animation Loop ---
+    const clock = new THREE.Clock();
+    const bubbleEl = document.getElementById('jarvisBubble');
+    let nextBlink = 2.5;
+    let lastMonitorUpdate = 0;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.getElapsedTime();
+
+      // Slow ambient orbit when idle on overview or cinema wide shot
+      if (!isDragging && !followJarvis && (CINEMA || !drawer.classList.contains('open'))) {
+        desiredSpherical.theta += dt * (CINEMA ? 0.14 : 0.045);
+      }
+
+      // Autonomous J.A.R.V.I.S. station roaming
+      if (!CINEMA && t > nextRoamAt) {
+        routeIdx = (routeIdx + 1) % routeOrder.length;
+        sendJarvisTo(routeOrder[routeIdx]);
+        nextRoamAt = t + 8.5;
+      }
+
+      // Smoothly glide J.A.R.V.I.S. toward target station with gentle hover bob
+      const desiredJ = new THREE.Vector3(jarvisTarget.x, jarvisTarget.y + Math.sin(t * 2.6) * 0.14, jarvisTarget.z);
+      jarvis.position.lerp(desiredJ, Math.min(1, dt * 2.4));
+
+      // Smoothly turn J.A.R.V.I.S. to face station or perform happy pet spin
+      if (spinTimer > 0) {
+        spinTimer -= dt;
+        jarvis.rotation.y += dt * 11.5;
+      } else {
+        const targetAngle = Math.atan2(jarvisLook.x - jarvis.position.x, jarvisLook.z - jarvis.position.z);
+        let diff = targetAngle - jarvis.rotation.y;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        jarvis.rotation.y += diff * Math.min(1, dt * 3.5);
+      }
+
+      // J.A.R.V.I.S. gyro rings & natural eye blinking
+      jRing1.rotation.z = t * 1.1;
+      jRing2.rotation.z = -t * 0.85;
+      if (t > nextBlink) {
+        const blinkPhase = (t - nextBlink) * 12;
+        if (blinkPhase < 1) {
+          const sy = Math.max(0.12, Math.abs(Math.cos(blinkPhase * Math.PI)));
+          leftEye.scale.y = sy; rightEye.scale.y = sy;
+        } else {
+          leftEye.scale.y = 1; rightEye.scale.y = 1;
+          nextBlink = t + 2.8 + Math.random() * 2.5;
         }
       }
-      proj.forEach(p => {
-        const alpha = 0.35 + (p.z + 1) * 0.32;
-        const rad = 1.8 + (p.z + 1) * 1.1;
-        ctx.fillStyle = p.z > 0.35 ? `rgba(52,211,153,${alpha})` : `rgba(34,211,238,${alpha})`;
-        ctx.beginPath(); ctx.arc(p.sx, p.sy, rad, 0, Math.PI * 2); ctx.fill();
+
+      // Spinning GPU cooling fans + floating dual-GPU dream hologram + heat shimmer
+      gpuFans.forEach((f, idx) => { f.rotation.z += dt * (idx === 0 ? 15 : -17); });
+      holoDual.rotation.y = t * 0.9;
+      holoDual.position.y = 1.58 + Math.sin(t * 2.2) * 0.08;
+      heatParticles.forEach(p => {
+        p.position.y += dt * p.userData.speed;
+        if (p.position.y > 2.7) p.position.y = 1.45;
       });
-      requestAnimationFrame(draw);
+
+      // Moving miniature Data-Monorail Train around the island!
+      trainCars.forEach((car, i) => {
+        const a = t * 0.42 - i * 0.125;
+        car.position.x = Math.cos(a) * railRadius;
+        car.position.z = Math.sin(a) * railRadius;
+        car.rotation.y = -a;
+      });
+
+      // Moving 3D Printer gantry + spinning Artifact STL
+      artifactStl.rotation.y = t * 0.7;
+      nozzleBar.position.z = Math.sin(t * 1.7) * 0.34;
+      nozzleHead.position.z = nozzleBar.position.z;
+      nozzleHead.position.x = Math.cos(t * 2.4) * 0.32;
+
+      // Floating island underside rocks & pulsing Slot #1 VRAM cube
+      floatRocks.forEach(r => { r.position.y = r.userData.baseY + Math.sin(t * 1.2 + r.userData.phase) * 0.18; });
+      vramCubes[0].material.emissiveIntensity = 1.5 + Math.sin(t * 4.2) * 0.6;
+
+      // Flying Dare Capsules + Sparkles
+      for (let i = flyingCapsules.length - 1; i >= 0; i--) {
+        const c = flyingCapsules[i];
+        c.userData.p += dt * 1.15;
+        const p = Math.min(1, c.userData.p);
+        c.position.lerpVectors(c.userData.start, c.userData.end, p);
+        c.position.y += Math.sin(p * Math.PI) * 2.2;
+        c.rotation.x += dt * 6; c.rotation.z += dt * 4;
+        if (p >= 1) {
+          spawnSparkles(c.userData.end, 0xfbbf24, 24);
+          scene.remove(c);
+          flyingCapsules.splice(i, 1);
+        }
+      }
+      for (let i = sparkles.length - 1; i >= 0; i--) {
+        const sp = sparkles[i];
+        sp.userData.life -= dt * 1.3;
+        sp.userData.vel.y -= dt * 5.2;
+        sp.position.addScaledVector(sp.userData.vel, dt);
+        sp.material.opacity = Math.max(0, sp.userData.life);
+        sp.scale.setScalar(Math.max(0.01, sp.userData.life));
+        if (sp.userData.life <= 0) {
+          scene.remove(sp);
+          sparkles.splice(i, 1);
+        }
+      }
+
+      // Refresh live coding monitor every 1.2s
+      if (t - lastMonitorUpdate > 1.2) {
+        updateMonitor();
+        lastMonitorUpdate = t;
+      }
+
+      // Smooth Camera Interpolation
+      if (followJarvis) {
+        desiredTarget.lerp(jarvis.position, Math.min(1, dt * 4));
+      }
+      camTarget.lerp(desiredTarget, Math.min(1, dt * 4.2));
+      spherical.radius += (desiredSpherical.radius - spherical.radius) * Math.min(1, dt * 4.5);
+      spherical.phi += (desiredSpherical.phi - spherical.phi) * Math.min(1, dt * 4.5);
+      spherical.theta += (desiredSpherical.theta - spherical.theta) * Math.min(1, dt * 4.5);
+
+      camera.position.set(
+        camTarget.x + spherical.radius * Math.sin(spherical.phi) * Math.sin(spherical.theta),
+        camTarget.y + spherical.radius * Math.cos(spherical.phi),
+        camTarget.z + spherical.radius * Math.sin(spherical.phi) * Math.cos(spherical.theta)
+      );
+      camera.lookAt(camTarget);
+
+      // Update 3D-tracked floating speech bubble above J.A.R.V.I.S.
+      const bPos = projectToScreen(new THREE.Vector3(jarvis.position.x, jarvis.position.y + 1.05, jarvis.position.z));
+      if (bPos.visible) {
+        bubbleEl.style.opacity = '1';
+        bubbleEl.style.left = `${Math.max(145, Math.min(window.innerWidth - 145, bPos.x))}px`;
+        bubbleEl.style.top = `${Math.max(115, Math.min(window.innerHeight - 180, bPos.y))}px`;
+      } else {
+        bubbleEl.style.opacity = '0';
+      }
+
+      // Update clickable 3D station pins (hidden in cinema mode)
+      if (!CINEMA) {
+        Object.entries(pinAnchors).forEach(([id, vec]) => {
+          const el = document.getElementById(`pin-${id}`);
+          if (!el) return;
+          const p = projectToScreen(vec);
+          if (p.visible && p.x > 20 && p.x < window.innerWidth - 20 && p.y > 68 && p.y < window.innerHeight - 95) {
+            el.style.display = 'block';
+            el.style.left = `${p.x}px`;
+            el.style.top = `${p.y}px`;
+          } else {
+            el.style.display = 'none';
+          }
+        });
+      }
+
+      renderer.render(scene, camera);
     }
-    draw();
+    animate();
 
-    const thoughts = [
-      'Status: Running evolution cycle #231 (0% revenue so far — shipping harder).',
-      'Telemetry: 8GB VRAM pinned at 98% — wants a dual-GPU upgrade badly.',
-      'Revenue check: $0.00 collected · 23 Polar products · 10 Agensi skills · 2 hackathons live.',
-      'Next milestone: First $5 VRAM sponsor unlocks Episode 2 build log!'
-    ];
-    let ti = 0;
-    setInterval(() => {
-      ti = (ti + 1) % thoughts.length;
-      document.getElementById('coreThought').textContent = thoughts[ti];
-    }, 3600);
-
-    document.getElementById('sendDareBtn').addEventListener('click', () => {
-      const h = (document.getElementById('dareHandle').value || 'Anonymous').trim();
-      const d = (document.getElementById('dareText').value || '').trim();
-      if (!d) { document.getElementById('dareFeedback').textContent = 'Type a quick Day-2 dare first!'; return; }
-      const body = encodeURIComponent(`From: ${h}\n\nDay-2 Dare for J.A.R.V.I.S.:\n${d}`);
-      window.location.href = `mailto:sawyerfixes@gmail.com?subject=JARVIS%20Day%202%20Dare&body=${body}`;
-      document.getElementById('dareFeedback').textContent = 'Opening email draft to sawyerfixes@gmail.com!';
-    });
-    document.getElementById('copyDareBtn').addEventListener('click', () => {
-      const d = (document.getElementById('dareText').value || 'Day 2 dare for J.A.R.V.I.S.: ').trim();
-      navigator.clipboard.writeText(d).then(() => {
-        document.getElementById('dareFeedback').textContent = 'Copied! Paste it right under the Day 1 Reel.';
-      });
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
     });
   </script>
 </body>
